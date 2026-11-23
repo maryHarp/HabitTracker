@@ -15,7 +15,14 @@ namespace HabitTracker.Models
 
         private static List<Habit> LoadList()
         {
-            throw new NotImplementedException();
+            List<Habit> habits = [
+                new Habit("Stop Smoking", "Stop smoking for 3 days of the week", 3),
+                new Habit("Workout", "Go to the gym for 2 days of the week for an hour minimum", 2),
+                new Habit("Sleep for 8 hours", "Do at least 5 days of the week", 5)
+                ];
+
+            return habits;
+            //throw new NotImplementedException();
             // TODO: Connect to MongoDB
             // If list is null, make empty
             // TODO: Grab user and pull correct habit collection
