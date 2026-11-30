@@ -11,7 +11,7 @@ namespace HabitTracker
         {
             //switch to display options for editing
             //HabitTracker.EditPage options = new HabitTracker.EditPage();
-            await Shell.Current.GoToAsync(nameof(EditPage));
+            //await Shell.Current.GoToAsync(nameof(EditPage));
         }
 
         public bool ChangeHabitName(string name)

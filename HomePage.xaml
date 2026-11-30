@@ -3,16 +3,24 @@
              x:Class="HabitTracker.HomePage"
              Title="Make or Break it!">
     <VerticalStackLayout>
-        <Label 
-            Text="Quote of the day!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
+        <Border Grid.Row="0" Margin="30, 20">
+            <FlexLayout x:Name="Habits" Direction="Column" Wrap="Wrap">
+                <Label 
+            x:Name="EmptyMessage" 
+            Text="You don't have any habits :(&#10;Go ahead and create a new one!"
+            TextColor="Gray"
+            FontSize="30"
+            VerticalTextAlignment="Center"
+            HorizontalTextAlignment="Center"
+            />
+            </FlexLayout>
+        </Border>
 
-        <Entry
-            x:Name="AddHabit"
-            Placeholder="Enter a new habit."
-            WidthRequest="500"
-            FontSize="20"
-            Margin="15"/>
+        <FlexLayout Grid.Row="1" Direction="Row" JustifyContent="SpaceEvenly">
+            <Entry x:Name="NameEntry" Placeholder="Enter Name" WidthRequest="350" FontSize="28" />
+            <Entry x:Name="DescriptionEntry" Placeholder="Enter Description" WidthRequest="350" FontSize="28" />
+            <Entry x:Name="FrequencyEntry" Placeholder="Enter Frequency" WidthRequest="350" FontSize="28" />
+            <Button Text="Add Habit" FontSize="28" Pressed="AddHabit_Pressed"/>
+        </FlexLayout>
     </VerticalStackLayout>
 </ContentPage>

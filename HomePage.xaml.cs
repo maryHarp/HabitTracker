@@ -8,4 +8,9 @@ public partial class HomePage : ContentPage
 	{
 		InitializeComponent();
 	}
+
+    private void AddHabit_Pressed(object sender, EventArgs e)
+    {
+
+    }
 }
