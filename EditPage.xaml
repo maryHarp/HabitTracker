@@ -2,15 +2,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
         x:Class="HabitTracker.EditPage"
              Title="EditPage">
-    
+
     <Grid RowDefinitions="5*, *" Margin="10">
-        <Border Grid.Row="0" Margin="30, 20"/>
-        <FlexLayout x:Name="Habits" Direction="Column">
-            <Entry
-                
-                />
+        <Border Grid.Row="0" Margin="30, 20">
+            <FlexLayout x:Name="EditHabits" Direction="Column" Wrap="Wrap"/>
+        </Border>
+
+        <FlexLayout Grid.Row="1" Direction="Row" JustifyContent="SpaceEvenly">
+            <Entry x:Name="NameEntry" Placeholder="Edit Name" WidthRequest="350" FontSize="28" />
+            <Entry x:Name="DescriptionEntry" Placeholder="Edit Description" WidthRequest="350" FontSize="28" />
+            <Entry x:Name="FrequencyEntry" Placeholder="Edit Frequency" WidthRequest="350" FontSize="28" />
+            <Button Text="Save Habit" FontSize="28" Pressed="EditHabit_Pressed"/>
         </FlexLayout>
 
     </Grid>
-    
+
 </ContentPage>
