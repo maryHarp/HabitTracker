@@ -11,7 +11,8 @@ namespace HabitTracker
         public MainPage()
         {
             InitializeComponent();
-            CheckForEmptyHabits();
+            bool empty = CheckForEmptyHabits();
+            if (!empty) DisplayAllHabits();
         }
 
         // Data types
@@ -71,8 +72,12 @@ namespace HabitTracker
             edit.Text = "Edit";
             edit.HorizontalOptions = LayoutOptions.End;
             edit.VerticalOptions = LayoutOptions.Center;
-            
-            edit.Clicked += (s, e) => { /*Button logic here*/ };
+
+            TapGestureRecognizer tapGesture = new TapGestureRecognizer();
+            tapGesture.Tapped += (s, e) => HabitTracker.EditPage.habitToEdit = newHabit;
+            habit.GestureRecognizers.Add(tapGesture);
+
+            edit.Clicked += (s, e) => { HabitTracker.EditPage.habitToEdit = newHabit; await Shell.Current.GoToAsync(nameof(EditPage)); };
 
             Habits.Children.Add(habit);
             Habits.Children.Add(completed);
@@ -86,15 +91,41 @@ namespace HabitTracker
             CheckForEmptyHabits();
         }
 
-        private void CheckForEmptyHabits()
+        private bool CheckForEmptyHabits()
         {
             if (allHabits.Count() == 0)
             {
                 EmptyMessage.IsVisible = true;
+                return true;
             }
             else
             {
                 EmptyMessage.IsVisible = false;
+                return false;
+            }
+        }
+
+        private void DisplayAllHabits()
+        {
+            foreach (Habit habit in allHabits)
+            {
+                FormattedString formattedString = new FormattedString();
+
+                formattedString.Spans.Add(new Span { Text = habit.Name + "\n", FontSize = 28, FontAttributes = FontAttributes.Bold });
+                formattedString.Spans.Add(new Span { Text = habit.Description, FontSize = 16 });
+                formattedString.Spans.Add(new Span { Text = "\nHow many days a week: " + habit.Frequency, FontSize = 11 });
+
+                // Adds a new Label with the Habit's text
+                Label habitLabel = new Label();
+                habitLabel.Margin = new Thickness(10);
+                habitLabel.WidthRequest = 1000;
+                habitLabel.HeightRequest = 100;
+                habitLabel.BackgroundColor = Colors.Purple;
+                habitLabel.FormattedText = formattedString;
+                habitLabel.HorizontalTextAlignment = TextAlignment.Center;
+                habitLabel.LineBreakMode = LineBreakMode.WordWrap;
+
+                Habits.Children.Add(habitLabel);
             }
         }
     }

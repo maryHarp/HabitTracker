@@ -7,6 +7,7 @@ namespace HabitTracker
         public App()
         {
             InitializeComponent();
+            Routing.RegisterRoute(nameof(EditPage), typeof(EditPage));
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
