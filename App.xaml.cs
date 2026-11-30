@@ -7,6 +7,7 @@ namespace HabitTracker
         public App()
         {
             InitializeComponent();
+            Routing.RegisterRoute(nameof(MainPage), typeof(MainPage));
             Routing.RegisterRoute(nameof(EditPage), typeof(EditPage));
         }
 

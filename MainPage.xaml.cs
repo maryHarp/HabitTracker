@@ -105,8 +105,10 @@ namespace HabitTracker
             }
         }
 
-        private void DisplayAllHabits()
+        public void DisplayAllHabits()
         {
+            Habits.Children.Clear();
+
             foreach (Habit habit in allHabits)
             {
                 FormattedString formattedString = new FormattedString();

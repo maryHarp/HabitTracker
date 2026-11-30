@@ -13,7 +13,7 @@ public partial class EditPage : ContentPage
 		InitializeComponent();
 	}
 
-    private HabitTracker.Habit habitToEdit;
+    public HabitTracker.Habit habitToEdit;
 
 	private void EditHabit_Pressed(ojbect sender, EventArgs e)
 	{
@@ -34,6 +34,7 @@ public partial class EditPage : ContentPage
             habitToEdit.setFrequency = 7;
         }
 
-
+        HabitTracker.MainPage.DisplayAllHabits();
+        await Shell.Current.GoToAsync(nameof(MainPage));
     }
 }
