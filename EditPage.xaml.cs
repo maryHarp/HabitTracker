@@ -13,8 +13,27 @@ public partial class EditPage : ContentPage
 		InitializeComponent();
 	}
 
+    private HabitTracker.Habit habitToEdit;
+
 	private void EditHabit_Pressed(ojbect sender, EventArgs e)
 	{
+        // Make sure datatypes aren't null or whitespace
+        if (!string.IsNullOrWhiteSpace(NameEntry.Text))
+        {
+            habitToEdit.setName = NameEntry.Text;
+        }
+        if (!string.IsNullOrWhiteSpace(DescriptionEntry.Text))
+        {
+            habitToEdit.setDescription = DescriptionEntry.Text;
+        }
 
-	}
+
+        setFrequency = (Int32.TryParse(FrequencyEntry.Text, out setFrequency) ? setFrequency : 1);
+        if (setFrequency > 7)
+        {
+            habitToEdit.setFrequency = 7;
+        }
+
+
+    }
 }
