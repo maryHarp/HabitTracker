@@ -65,6 +65,13 @@ namespace HabitTracker
             completed.Color = Colors.Purple;
             completed.HorizontalOptions = LayoutOptions.End;
             completed.VerticalOptions = LayoutOptions.Start;
+            completed.CheckedChanged += (s, e) =>
+            {
+                if (true)
+                {
+                    habit
+                }
+            };
 
             // Adds a button to edit the habit (doesn't do anything yet)
             Button edit = new Button();
