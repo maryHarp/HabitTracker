@@ -19,9 +19,9 @@
         </Border>
 
         <FlexLayout Grid.Row="1" Direction="Row" JustifyContent="SpaceEvenly">
-            <Entry x:Name="NameEntry" Placeholder="Enter Name" WidthRequest="350" FontSize="28" />
-            <Entry x:Name="DescriptionEntry" Placeholder="Enter Description" WidthRequest="350" FontSize="28" />
-            <Entry x:Name="FrequencyEntry" Placeholder="Enter Frequency" WidthRequest="350" FontSize="28" />
+            <Entry x:Name="NameEntry" Placeholder="Name" WidthRequest="350" FontSize="28" />
+            <Entry x:Name="DescriptionEntry" Placeholder="Description" WidthRequest="350" FontSize="28" />
+            <Entry x:Name="FrequencyEntry" Placeholder="# of Days per week" WidthRequest="350" FontSize="28" />
             <Button Text="Add Habit" FontSize="28" Pressed="AddHabit_Pressed"/>
         </FlexLayout>
 

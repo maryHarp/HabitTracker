@@ -22,6 +22,8 @@ namespace HabitTracker.Models
         private float _progressRate;
         private DateTime _creationDate;
 
+        private int _streak;
+
         public Habit(string name, string description, int frequency)
         {
             Id = count;
@@ -31,6 +33,7 @@ namespace HabitTracker.Models
             Active = true;
             Progress = 0.0f;
             CreationDate = DateTime.UtcNow;
+            Streak = 0;
         }
 
         public int Id
@@ -106,6 +109,16 @@ namespace HabitTracker.Models
             {
                 if (value < MinProgress || value > MaxProgress) throw new ArgumentException("Progress must be between 0 and 100 (inclusive).");
                 _progressRate = value;
+            }
+        }
+
+        public int Streak
+        {
+            get { return _streak; }
+            set
+            {
+                if (value < 0) throw new ArgumentException("Streak cannot go below 0.");
+                _streak = value;
             }
         }
 

@@ -19,23 +19,42 @@ namespace HabitTracker
         string setName;
         string setDescription;
         List<Habit> allHabits = new();
-        private void AddHabit_Pressed(object sender, EventArgs e)
+        private async void AddHabit_Pressed(object? sender, EventArgs e)
         {
             // Make sure datatypes aren't null or whitespace
             if (!string.IsNullOrWhiteSpace(NameEntry.Text))
             {
                 setName = NameEntry.Text;
+            } else
+            {
+                await DisplayAlert("Error", "Please enter a name for your habit.", "OK");
+                return;
             }
+
+            for(int i = 0; i < allHabits.Count; i++)
+            {
+                if (allHabits[i].Name == setName)
+                {
+                    await DisplayAlert("Error", "Please enter a unique name for your habit.", "OK");
+                    return;
+                }
+            }
+
             if (!string.IsNullOrWhiteSpace(DescriptionEntry.Text))
             {
                 setDescription = DescriptionEntry.Text;
+            } else
+            {
+                await DisplayAlert("Error", "Please enter a description for your habit.", "OK");
+                return;
             }
 
 
             setFrequency = (Int32.TryParse(FrequencyEntry.Text, out setFrequency) ? setFrequency : 1);
-            if (setFrequency > 7)
+            if (!(setFrequency > 0 && setFrequency < 8))
             {
-                setFrequency = 7;
+                await DisplayAlert("Error", "Please enter a number between 1 and 7 for your habit's frequency.", "OK");
+                return;
             }
 
             Habit newHabit = new Habit(setName, setDescription, setFrequency);
@@ -48,6 +67,7 @@ namespace HabitTracker
             formattedString.Spans.Add(new Span { Text = newHabit.Name + "\n", FontSize = 28, FontAttributes = FontAttributes.Bold });
             formattedString.Spans.Add(new Span { Text = newHabit.Description, FontSize = 16 });
             formattedString.Spans.Add(new Span { Text = "\nHow many days a week: " + newHabit.Frequency, FontSize = 11 });
+            formattedString.Spans.Add(new Span { Text = $"\nStreak: {newHabit.Streak} Days", FontSize = 11 });
 
             // Adds a new Label with the Habit's text
             Label habit = new Label();
@@ -67,9 +87,21 @@ namespace HabitTracker
             completed.VerticalOptions = LayoutOptions.Start;
             completed.CheckedChanged += (s, e) =>
             {
-                if (true)
+                bool isChecked = e.Value;
+
+                if (isChecked)
                 {
-                    habit
+                    newHabit.Streak = newHabit.Streak + 1;
+                    habit.BackgroundColor = Colors.Green;
+                    formattedString.Spans.RemoveAt(formattedString.Spans.Count - 1);
+                    formattedString.Spans.Add(new Span { Text = $"\nStreak: {newHabit.Streak} Days", FontSize = 11 });
+                }
+                else
+                {
+                    newHabit.Streak = newHabit.Streak - 1;
+                    habit.BackgroundColor = Colors.Purple;
+                    formattedString.Spans.RemoveAt(formattedString.Spans.Count - 1);
+                    formattedString.Spans.Add(new Span { Text = $"\nStreak: {newHabit.Streak} Days", FontSize = 11 });
                 }
             };
 
