@@ -1,5 +1,6 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
         x:Class="HabitTracker.EditPage"
              Title="EditPage">
 
@@ -12,7 +13,7 @@
             <Entry x:Name="NameEntry" Placeholder="Edit Name" WidthRequest="350" FontSize="28" />
             <Entry x:Name="DescriptionEntry" Placeholder="Edit Description" WidthRequest="350" FontSize="28" />
             <Entry x:Name="FrequencyEntry" Placeholder="Edit Frequency" WidthRequest="350" FontSize="28" />
-            <Button Text="Save Habit" FontSize="28" Pressed="EditHabit_Pressed"/>
+            <Button Text="Save Habit" FontSize="28" Pressed="Button_Pressed"/>
         </FlexLayout>
 
     </Grid>

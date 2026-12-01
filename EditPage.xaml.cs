@@ -4,37 +4,40 @@ using Microsoft.Maui.Graphics;
 using System.Numerics;
 using System.Security.Cryptography.X509Certificates;
 
-namespace HabitTracker;
-
-public partial class EditPage : ContentPage
+namespace HabitTracker
 {
-	public EditPage()
-	{
-		InitializeComponent();
-	}
+    public partial class EditPage : ContentPage
+    {
+	    public EditPage()
+	    {
+		    InitializeComponent();
+	    }
 
-    public HabitTracker.Habit habitToEdit;
+        public HabitTracker.Models.Habit habitToEdit;
+        public HabitTracker.MainPage mainPage = new MainPage();
 
-	private void EditHabit_Pressed(ojbect sender, EventArgs e)
-	{
-        // Make sure datatypes aren't null or whitespace
-        if (!string.IsNullOrWhiteSpace(NameEntry.Text))
+        private void Button_Pressed(object sender, EventArgs e)
         {
-            habitToEdit.setName = NameEntry.Text;
-        }
-        if (!string.IsNullOrWhiteSpace(DescriptionEntry.Text))
-        {
-            habitToEdit.setDescription = DescriptionEntry.Text;
-        }
+// Make sure datatypes aren't null or whitespace
+            if (!string.IsNullOrWhiteSpace(NameEntry.Text))
+            {
+                habitToEdit.Name = NameEntry.Text;
+            }
+            if (!string.IsNullOrWhiteSpace(DescriptionEntry.Text))
+            {
+                habitToEdit.Description = DescriptionEntry.Text;
+            }
+            int Frequency;
+            Int32.TryParse(FrequencyEntry.Text, out Frequency);
+            if ( Frequency > 7)
+            {
+                habitToEdit.Frequency = 7;
+            }
 
+            mainPage.DisplayAllHabits();
 
-        setFrequency = (Int32.TryParse(FrequencyEntry.Text, out setFrequency) ? setFrequency : 1);
-        if (setFrequency > 7)
-        {
-            habitToEdit.setFrequency = 7;
+            //await Shell.Current.GoToAsync(nameof(MainPage));
         }
-
-        HabitTracker.MainPage.DisplayAllHabits();
-        await Shell.Current.GoToAsync(nameof(MainPage));
     }
 }
+

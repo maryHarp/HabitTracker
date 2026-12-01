@@ -69,7 +69,7 @@ namespace HabitTracker.Models
         public string Description
         {
             get { return _description; }
-            private set
+            set
             {
                 if (string.IsNullOrWhiteSpace(value)) throw new ArgumentException("Description cannot be null or blank.");
                 _description = value;
@@ -79,7 +79,7 @@ namespace HabitTracker.Models
         public int Frequency
         {
             get { return _frequency; }
-            private set
+            set
             {
                 if (value < MinFrequency || value > MaxFrequency) throw new ArgumentException("Frequency must be between 1 and 7 (inclusive).");
                 _frequency = value;
