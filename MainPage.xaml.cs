@@ -1,17 +1,13 @@
-﻿using HabitTracker.Models;
-using Microsoft.Maui.Controls.Internals;
-using Microsoft.Maui.Graphics;
-using System.Numerics;
-using System.Security.Cryptography.X509Certificates;
-
-namespace HabitTracker
+﻿namespace HabitTracker
 {
     public partial class MainPage : ContentPage
-    {       
+    {
+        int count = 0;
+        //Test Comment (Paxton)2
+
         public MainPage()
         {
             InitializeComponent();
-            CheckForEmptyHabits();
         }
 
         // Data types
@@ -110,8 +106,12 @@ namespace HabitTracker
             edit.Text = "Edit";
             edit.HorizontalOptions = LayoutOptions.End;
             edit.VerticalOptions = LayoutOptions.Center;
-            
-            edit.Clicked += (s, e) => { /*Button logic here*/ };
+
+            TapGestureRecognizer tapGesture = new TapGestureRecognizer();
+            tapGesture.Tapped += (s, e) => HabitTracker.EditPage.habitToEdit = newHabit;
+            habit.GestureRecognizers.Add(tapGesture);
+
+            edit.Clicked += (s, e) => { await Shell.Current.GoToAsync(nameof(EditPage)); };
 
             Habits.Children.Add(habit);
             Habits.Children.Add(completed);
@@ -125,15 +125,14 @@ namespace HabitTracker
             CheckForEmptyHabits();
         }
 
-        private void CheckForEmptyHabits()
+        private bool 
+
+        private bool CheckForEmptyHabits()
         {
             if (allHabits.Count() == 0)
             {
                 EmptyMessage.IsVisible = true;
-            }
-            else
-            {
-                EmptyMessage.IsVisible = false;
+                return true;
             }
         }
     }
