@@ -6,7 +6,6 @@ namespace HabitTracker
 {
     class EditingFunctionality
     {
-<<<<<<< Updated upstream
         private async Task OnOptionsClicked(object? sender, EventArgs e)
         {
             //switch to display options for editing
@@ -26,8 +25,5 @@ namespace HabitTracker
             }
         }
 
-=======
-        
->>>>>>> Stashed changes
     }
 }

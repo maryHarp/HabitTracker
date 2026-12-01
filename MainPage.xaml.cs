@@ -1,17 +1,30 @@
-﻿namespace HabitTracker
+﻿using HabitTracker.Models;
+
+namespace HabitTracker
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
-        //Test Comment (Paxton)2
 
         public MainPage()
         {
             InitializeComponent();
         }
-
+        // Data types
+        int setFrequency;
+        string setName;
+        string setDescription;
+        List<Habit> allHabits = new();
         private void AddHabit_Pressed(object? sender, EventArgs e)
         {
+            // Make sure datatypes aren't null or whitespace
+            if (!string.IsNullOrWhiteSpace(NameEntry.Text))
+            {
+                setName = NameEntry.Text;
+            }
+            if (!string.IsNullOrWhiteSpace(DescriptionEntry.Text))
+            {
+                setDescription = DescriptionEntry.Text;
+            }
 
             setFrequency = (Int32.TryParse(FrequencyEntry.Text, out setFrequency) ? setFrequency : 1);
             if (setFrequency > 7)
@@ -47,21 +60,8 @@
             completed.HorizontalOptions = LayoutOptions.End;
             completed.VerticalOptions = LayoutOptions.Start;
 
-            // Adds a button to edit the habit (doesn't do anything yet)
-            Button edit = new Button();
-            edit.Text = "Edit";
-            edit.HorizontalOptions = LayoutOptions.End;
-            edit.VerticalOptions = LayoutOptions.Center;
-
-            TapGestureRecognizer tapGesture = new TapGestureRecognizer();
-            tapGesture.Tapped += (s, e) => HabitTracker.EditPage.habitToEdit = newHabit;
-            habit.GestureRecognizers.Add(tapGesture);
-
-            edit.Clicked += (s, e) => { await Shell.Current.GoToAsync(nameof(EditPage)); };
-
             Habits.Children.Add(habit);
             Habits.Children.Add(completed);
-            Habits.Children.Add(edit);
 
             // Clears all the entry fields so you don't have to manually delete the text to add a new habit
             NameEntry.Text = "";
@@ -70,9 +70,7 @@
 
             CheckForEmptyHabits();
         }
-
-        private bool 
-
+        
         private bool CheckForEmptyHabits()
         {
             if (allHabits.Count() == 0)
@@ -80,6 +78,39 @@
                 EmptyMessage.IsVisible = true;
                 return true;
             }
+            return false;
+        }
+
+        public void DisplayAllHabits()
+        {
+            Habits.Children.Clear();
+
+            foreach (Habit habit in allHabits)
+            {
+                FormattedString formattedString = new FormattedString();
+
+                formattedString.Spans.Add(new Span { Text = habit.Name + "\n", FontSize = 28, FontAttributes = FontAttributes.Bold });
+                formattedString.Spans.Add(new Span { Text = habit.Description, FontSize = 16 });
+                formattedString.Spans.Add(new Span { Text = "\nHow many days a week: " + habit.Frequency, FontSize = 11 });
+
+                // Adds a new Label with the Habit's text
+                Label habitLabel = new Label();
+                habitLabel.Margin = new Thickness(10);
+                habitLabel.WidthRequest = 1000;
+                habitLabel.HeightRequest = 100;
+                habitLabel.BackgroundColor = Colors.Purple;
+                habitLabel.FormattedText = formattedString;
+                habitLabel.HorizontalTextAlignment = TextAlignment.Center;
+                habitLabel.LineBreakMode = LineBreakMode.WordWrap;
+
+                Habits.Children.Add(habitLabel);
+            }
+
+        }
+
+        private void Button_Pressed(object sender, EventArgs e)
+        {
+
         }
     }
 }
