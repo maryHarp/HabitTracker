@@ -22,6 +22,8 @@ namespace HabitTracker.Models
         private float _progressRate;
         private DateTime _creationDate;
 
+        private readonly List<DateTime> _completionDates;
+
         public Habit(string name, string description, int frequency)
         {
             Id = count;
@@ -110,6 +112,27 @@ namespace HabitTracker.Models
         }
 
         public DateTime CreationDate { get; private set; }
+
+        
+        public IReadOnlyList<DateTime> CompletionDates => _completionDates.AsReadOnly();
+
+        
+        public void RecordCompletion(DateTime? completionDate = null)
+        {
+            DateTime targetDate = (completionDate ?? DateTime.UtcNow).Date;
+
+            if (!_completionDates.Contains(targetDate))
+            {
+                _completionDates.Add(targetDate);
+            }
+        }
+
+        
+        public bool IsCompletedToday()
+        {
+            return _completionDates.Contains(DateTime.UtcNow.Date);
+        }
+
 
         private int ActiveDaysTotal()
         {
