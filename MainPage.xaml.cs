@@ -10,14 +10,8 @@
             InitializeComponent();
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+        private void AddHabit_Pressed(object? sender, EventArgs e)
         {
-            count++;
-
-<<<<<<< Updated upstream
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-=======
 
             setFrequency = (Int32.TryParse(FrequencyEntry.Text, out setFrequency) ? setFrequency : 1);
             if (setFrequency > 7)
@@ -84,11 +78,6 @@
                 EmptyMessage.IsVisible = true;
                 return true;
             }
->>>>>>> Stashed changes
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
         }
     }
 }
