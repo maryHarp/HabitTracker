@@ -4,6 +4,9 @@ namespace HabitTracker
 {
     public partial class MainPage : ContentPage
     {
+        public Dictionary<string, object> navHabit = new Dictionary<string, object>();
+        public TapGestureRecognizer selecter = new TapGestureRecognizer();
+        public Habit? selectedHabit;
 
         public MainPage()
         {
@@ -78,6 +81,7 @@ namespace HabitTracker
                 EmptyMessage.IsVisible = true;
                 return true;
             }
+            EmptyMessage.IsVisible = false;
             return false;
         }
 
@@ -93,6 +97,7 @@ namespace HabitTracker
                 formattedString.Spans.Add(new Span { Text = habit.Description, FontSize = 16 });
                 formattedString.Spans.Add(new Span { Text = "\nHow many days a week: " + habit.Frequency, FontSize = 11 });
 
+
                 // Adds a new Label with the Habit's text
                 Label habitLabel = new Label();
                 habitLabel.Margin = new Thickness(10);
@@ -103,14 +108,39 @@ namespace HabitTracker
                 habitLabel.HorizontalTextAlignment = TextAlignment.Center;
                 habitLabel.LineBreakMode = LineBreakMode.WordWrap;
 
+                habitLabel.BindingContext = habit;
+
                 Habits.Children.Add(habitLabel);
+
+                var tapGesture = new TapGestureRecognizer();
+                tapGesture.Tapped += Selecter_Tapped;
+                habitLabel.GestureRecognizers.Add(tapGesture);
             }
 
         }
 
-        private void Button_Pressed(object sender, EventArgs e)
-        {
+        private void Selecter_Tapped(object? sender, TappedEventArgs e)
+        { 
+            if (sender is Label tappedLabel && tappedLabel.BindingContext is Habit habit)
+            {
+                selectedHabit = habit;
 
+                foreach (var child in Habits.Children)
+                {
+                    if (child is Label lbl)
+                        lbl.BackgroundColor = Colors.Purple;
+                }
+
+                tappedLabel.BackgroundColor = Colors.LightCyan;
+            }
+        }
+
+        private async void EditButton_Pressed(object sender, EventArgs e)
+        {
+            if (selectedHabit == null) return;
+
+            navHabit["HabitToEdit"] = selectedHabit;
+            await Shell.Current.GoToAsync(nameof(EditPage), navHabit);
         }
     }
 }

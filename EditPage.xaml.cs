@@ -6,19 +6,28 @@ using System.Security.Cryptography.X509Certificates;
 
 namespace HabitTracker
 {
+    [QueryProperty(nameof(_habitToEdit), "HabitToEdit")]
     public partial class EditPage : ContentPage
     {
-	    public EditPage()
+
+        private Habit habitToEdit;
+        public Habit _habitToEdit
+        {
+            get => habitToEdit;
+            set
+            {
+                habitToEdit = value;
+                OnPropertyChanged();
+            }
+        }
+        public EditPage()
 	    {
 		    InitializeComponent();
 	    }
 
-        public HabitTracker.Models.Habit habitToEdit;
-        public HabitTracker.MainPage mainPage = new MainPage();
-
-        private void Button_Pressed(object sender, EventArgs e)
+        private async void Button_Pressed(object sender, EventArgs e)
         {
-// Make sure datatypes aren't null or whitespace
+            // Make sure datatypes aren't null or whitespace
             if (!string.IsNullOrWhiteSpace(NameEntry.Text))
             {
                 habitToEdit.Name = NameEntry.Text;
@@ -29,15 +38,14 @@ namespace HabitTracker
             }
             int Frequency;
             Int32.TryParse(FrequencyEntry.Text, out Frequency);
-            if ( Frequency > 7)
+            if ( Frequency <= 7 && Frequency >= 1)
             {
-                habitToEdit.Frequency = 7;
+                habitToEdit.Frequency = Frequency;
             }
 
-            mainPage.DisplayAllHabits();
-
-            //await Shell.Current.GoToAsync(nameof(MainPage));
+            await Shell.Current.GoToAsync("..");
         }
+        
     }
 }
 

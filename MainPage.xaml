@@ -15,7 +15,7 @@
                     VerticalTextAlignment="Center"
                     HorizontalTextAlignment="Center"
                     />
-                <Button Text="Edit" FontSize="18" Pressed="Button_Pressed"/>
+                <Button Text="Edit" FontSize="18" Pressed="EditButton_Pressed"/>
             </FlexLayout>
         </Border>
 
