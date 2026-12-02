@@ -6,8 +6,8 @@ public partial class HomePage : ContentPage
 {
 
     int setFrequency;
-    String setName;
-    String setDescription;
+    String setName = "";
+    String setDescription = "";
     List<Habit> allHabits = new();
     public HomePage()
 	{
