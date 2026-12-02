@@ -22,6 +22,9 @@ namespace HabitTracker.Models
         private float _progressRate;
         private DateTime _creationDate;
 
+        private int _streak;
+        private readonly List<DateTime> _completionDates;
+
         public Habit(string name, string description, int frequency)
         {
             Id = count;
@@ -31,6 +34,7 @@ namespace HabitTracker.Models
             Active = true;
             Progress = 0.0f;
             CreationDate = DateTime.UtcNow;
+            Streak = 0;
         }
 
         public int Id
@@ -48,8 +52,8 @@ namespace HabitTracker.Models
             get { return _name; }
             set
             {
-                if( IsValidHabitName(value)  )
-                _name = value;
+                if (IsValidHabitName(value))
+                    _name = value;
             }
         }
 
@@ -109,7 +113,38 @@ namespace HabitTracker.Models
             }
         }
 
+        public int Streak
+        {
+            get { return _streak; }
+            set
+            {
+                if (value < 0) throw new ArgumentException("Streak cannot go below 0.");
+                _streak = value;
+            }
+        }
+
         public DateTime CreationDate { get; private set; }
+
+
+        public IReadOnlyList<DateTime> CompletionDates => _completionDates.AsReadOnly();
+
+
+        public void RecordCompletion(DateTime? completionDate = null)
+        {
+            DateTime targetDate = (completionDate ?? DateTime.UtcNow).Date;
+
+            if (!_completionDates.Contains(targetDate))
+            {
+                _completionDates.Add(targetDate);
+            }
+        }
+
+
+        public bool IsCompletedToday()
+        {
+            return _completionDates.Contains(DateTime.UtcNow.Date);
+        }
+
 
         private int ActiveDaysTotal()
         {
