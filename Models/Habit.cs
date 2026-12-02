@@ -33,6 +33,7 @@ namespace HabitTracker.Models
             Active = true;
             Progress = 0.0f;
             CreationDate = DateTime.UtcNow;
+            _completionDates = new List<DateTime>();
         }
 
         public int Id
@@ -132,12 +133,45 @@ namespace HabitTracker.Models
         {
             return _completionDates.Contains(DateTime.UtcNow.Date);
         }
-
+        public bool IsCompletedYesterday()
+        {
+            DateTime yesterday = DateTime.UtcNow.Date.AddDays(-1);
+            return _completionDates.Contains(yesterday);
+        }
 
         private int ActiveDaysTotal()
         {
             DateTime now = DateTime.UtcNow;
             return (now.Date - _creationDate.Date).Days + 1;
+        }
+
+        public int GetCurrentStreak()
+        {
+            if(CompletionDates.Count == 0) return 0;
+            DateTime today = DateTime.UtcNow.Date;
+
+            DateTime checkDate = today;
+
+            if (!IsCompletedYesterday() && !IsCompletedToday())
+            {
+                return 0;
+            }
+
+            if (IsCompletedToday())
+            {
+                checkDate = today;
+            } else
+            {
+                checkDate = today.AddDays(-1);
+            }
+
+            int streak = 0;
+            while (_completionDates.Contains(checkDate))
+            {
+                streak++;
+                checkDate = checkDate.AddDays(-1);
+            }
+            return streak;
         }
 
         public override string ToString()
