@@ -102,38 +102,26 @@ public partial class HomePage : ContentPage
             }
         };
 
-        // Adds a button to edit the habit (doesn't do anything yet)
-        Button edit = new Button();
-        edit.Text = "Edit";
-        edit.HorizontalOptions = LayoutOptions.End;
-        edit.VerticalOptions = LayoutOptions.Center;
-
-        TapGestureRecognizer tapGesture = new TapGestureRecognizer();
-        tapGesture.Tapped += (s, e) => HabitTracker.EditPage.habitToEdit = newHabit;
-        habit.GestureRecognizers.Add(tapGesture);
-
-        edit.Clicked += (s, e) => { await Shell.Current.GoToAsync(nameof(EditPage)); };
-
         Habits.Children.Add(habit);
         Habits.Children.Add(completed);
-        Habits.Children.Add(edit);
 
         // Clears all the entry fields so you don't have to manually delete the text to add a new habit
         NameEntry.Text = "";
         DescriptionEntry.Text = "";
         FrequencyEntry.Text = "";
 
-        CheckForEmptyHabits();
+        CheckforemptyHabits();
     }
 
-    private bool
-
-        private bool CheckForEmptyHabits()
+    private void CheckforemptyHabits()
     {
-        if (allHabits.Count() == 0)
+        if (allHabits.Count == 0)
         {
             EmptyMessage.IsVisible = true;
-            return true;
+        }
+        else
+        {
+            EmptyMessage.IsVisible = false;
         }
     }
 }
