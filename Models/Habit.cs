@@ -2,60 +2,43 @@
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
+using MongoDB.Bson;
+using MongoDB.Bson.Serialization.Attributes;
 
 namespace HabitTracker.Models
 {
     public class Habit
     {
-        private static int count = 0;
         private const int MinFrequency = 1;
         private const int MaxFrequency = 7;
         private const float MinProgress = 0.0f;
         private const float MaxProgress = 100.0f;
         private const int DeactivateChecker = 7;
         private const float ProgressChecker = 80.0f;
-        private int _id;
-        private string _name;
-        private string _description;
-        private int _frequency;
-        private bool _isActive;
-        private float _progressRate;
-        private DateTime _creationDate;
 
         private int _streak;
         private readonly List<DateTime> _completionDates;
 
         public Habit(string name, string description, int frequency)
         {
-            Id = count;
             Name = name;
             Description = description;
             Frequency = frequency;
-            Active = true;
             Progress = 0.0f;
             CreationDate = DateTime.UtcNow;
             Streak = 0;
             _completionDates = new List<DateTime>();
         }
 
-        public int Id
-        {
-            get { return _id; }
-            private set
-            {
-                _id = count;
-                count++;
-            }
-        }
+        [BsonId]
+        [BsonRepresentation(BsonType.ObjectId)]
+        public string? Id { get; set; } = null;
 
+        [BsonElement("name")]
         public string Name
         {
-            get { return _name; }
-            set
-            {
-                if( IsValidHabitName(value)  )
-                _name = value;
-            }
+            get;
+            set { if (IsValidHabitName(value)) field = value; }
         }
 
         public static bool IsValidHabitName(string newName)
@@ -67,23 +50,25 @@ namespace HabitTracker.Models
             return true;
         }
 
+        [BsonElement("description")]
         public string Description
         {
-            get { return _description; }
+            get;
             set
             {
                 if (string.IsNullOrWhiteSpace(value)) throw new ArgumentException("Description cannot be null or blank.");
-                _description = value;
+                field = value;
             }
         }
 
+        [BsonElement("frequency")]
         public int Frequency
         {
-            get { return _frequency; }
+            get;
             set
             {
                 if (value < MinFrequency || value > MaxFrequency) throw new ArgumentException("Frequency must be between 1 and 7 (inclusive).");
-                _frequency = value;
+                field = value;
             }
         }
 
@@ -92,27 +77,31 @@ namespace HabitTracker.Models
          * If date is greater than DeactivateChekcer, set _isActive false is _progressRate is greater than ProgressChecker.
          * Sets _isActive true if either conditions are met.
          */
-
-        public bool Active
+        [BsonElement("isActive")]
+        public bool IsActive
         {
-            get { return _isActive; }
-            private set
+            get;
+            set
             {
-                if (ActiveDaysTotal() <= DeactivateChecker) _isActive = false;
-                else if (_progressRate >= ProgressChecker) _isActive = false;
-                else _isActive = true;
+                if (ActiveDaysTotal() <= DeactivateChecker) field = false;
+                else if (Progress >= ProgressChecker) field = false;
+                else field = true;
             }
         }
 
+        [BsonElement("progressRate")]
         public float Progress
         {
-            get { return _progressRate; }
-            private set
+            get;
+            set
             {
                 if (value < MinProgress || value > MaxProgress) throw new ArgumentException("Progress must be between 0 and 100 (inclusive).");
-                _progressRate = value;
+                field = value;
             }
         }
+
+        [BsonElement("creationDate")]
+        public DateTime CreationDate { get; set; }
 
         public int Streak
         {
@@ -123,12 +112,8 @@ namespace HabitTracker.Models
                 _streak = value;
             }
         }
-
-        public DateTime CreationDate { get; private set; }
-
         
         public IReadOnlyList<DateTime> CompletionDates => _completionDates.AsReadOnly();
-
         
         public void RecordCompletion(DateTime? completionDate = null)
         {
@@ -139,7 +124,6 @@ namespace HabitTracker.Models
                 _completionDates.Add(targetDate);
             }
         }
-
         
         public bool IsCompletedToday()
         {
@@ -154,7 +138,7 @@ namespace HabitTracker.Models
         private int ActiveDaysTotal()
         {
             DateTime now = DateTime.UtcNow;
-            return (now.Date - _creationDate.Date).Days + 1;
+            return (now.Date - CreationDate.Date).Days + 1;
         }
 
         public int GetCurrentStreak()
@@ -188,7 +172,7 @@ namespace HabitTracker.Models
 
         public override string ToString()
         {
-            return $"{Id}, {Name}, {Description}, {Frequency}, {Active}, {Progress}, {CreationDate}";
+            return $"{Id}, {Name}, {Description}, {Frequency}, {IsActive}, {Progress}, {CreationDate}";
         }
     }
 }

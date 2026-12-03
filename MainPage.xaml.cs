@@ -112,8 +112,17 @@ namespace HabitTracker
                 }
             };
 
+            // Adds a button to edit the habit (doesn't do anything yet)
+            Button edit = new Button();
+            edit.Text = "Edit";
+            edit.HorizontalOptions = LayoutOptions.End;
+            edit.VerticalOptions = LayoutOptions.Center;
+
+            edit.Clicked += (s, e) => { /*Button logic here*/ };
+
             Habits.Children.Add(habit);
             Habits.Children.Add(completed);
+            Habits.Children.Add(edit);
 
             // Clears all the entry fields so you don't have to manually delete the text to add a new habit
             NameEntry.Text = "";
@@ -130,6 +139,7 @@ namespace HabitTracker
                 EmptyMessage.IsVisible = true;
             }
             EmptyMessage.IsVisible = false;
+            return false;
         }
 
         public void DisplayAllHabits()
