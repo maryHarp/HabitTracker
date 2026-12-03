@@ -6,34 +6,57 @@ namespace HabitTracker
     public partial class MainPage : ContentPage
     {
         public Dictionary<string, object> navHabit = new Dictionary<string, object>();
-        public TapGestureRecognizer selecter = new TapGestureRecognizer();
         public Habit? selectedHabit;
 
         public MainPage()
         {
             InitializeComponent();
+            CheckForEmptyHabits();
         }
+
         // Data types
         int setFrequency;
         string setName;
         string setDescription;
         List<Habit> allHabits = new();
-        private void AddHabit_Pressed(object? sender, EventArgs e)
+        private async void AddHabit_Pressed(object? sender, EventArgs e)
         {
             // Make sure datatypes aren't null or whitespace
             if (!string.IsNullOrWhiteSpace(NameEntry.Text))
             {
                 setName = NameEntry.Text;
             }
+            else
+            {
+                await DisplayAlert("Error", "Please enter a name for your habit.", "OK");
+                return;
+            }
+
+            for (int i = 0; i < allHabits.Count; i++)
+            {
+                if (allHabits[i].Name == setName)
+                {
+                    await DisplayAlert("Error", "Please enter a unique name for your habit.", "OK");
+                    return;
+                }
+            }
+
             if (!string.IsNullOrWhiteSpace(DescriptionEntry.Text))
             {
                 setDescription = DescriptionEntry.Text;
             }
+            else
+            {
+                await DisplayAlert("Error", "Please enter a description for your habit.", "OK");
+                return;
+            }
+
 
             setFrequency = (Int32.TryParse(FrequencyEntry.Text, out setFrequency) ? setFrequency : 1);
-            if (setFrequency > 7)
+            if (!(setFrequency > 0 && setFrequency < 8))
             {
-                setFrequency = 7;
+                await DisplayAlert("Error", "Please enter a number between 1 and 7 for your habit's frequency.", "OK");
+                return;
             }
 
             Habit newHabit = new Habit(setName, setDescription, setFrequency);
@@ -46,6 +69,7 @@ namespace HabitTracker
             formattedString.Spans.Add(new Span { Text = newHabit.Name + "\n", FontSize = 28, FontAttributes = FontAttributes.Bold });
             formattedString.Spans.Add(new Span { Text = newHabit.Description, FontSize = 16 });
             formattedString.Spans.Add(new Span { Text = "\nHow many days a week: " + newHabit.Frequency, FontSize = 11 });
+            formattedString.Spans.Add(new Span { Text = $"\nStreak: {newHabit.Streak} Days", FontSize = 11 });
 
             // Adds a new Label with the Habit's text
             Label habit = new Label();
@@ -68,9 +92,37 @@ namespace HabitTracker
             completed.Color = Colors.Purple;
             completed.HorizontalOptions = LayoutOptions.End;
             completed.VerticalOptions = LayoutOptions.Start;
+            completed.CheckedChanged += (s, e) =>
+            {
+                bool isChecked = e.Value;
+
+                if (isChecked)
+                {
+                    newHabit.Streak = newHabit.Streak + 1;
+                    habit.BackgroundColor = Colors.Green;
+                    formattedString.Spans.RemoveAt(formattedString.Spans.Count - 1);
+                    formattedString.Spans.Add(new Span { Text = $"\nStreak: {newHabit.Streak} Days", FontSize = 11 });
+                }
+                else
+                {
+                    newHabit.Streak = newHabit.Streak - 1;
+                    habit.BackgroundColor = Colors.Purple;
+                    formattedString.Spans.RemoveAt(formattedString.Spans.Count - 1);
+                    formattedString.Spans.Add(new Span { Text = $"\nStreak: {newHabit.Streak} Days", FontSize = 11 });
+                }
+            };
+
+            // Adds a button to edit the habit (doesn't do anything yet)
+            Button edit = new Button();
+            edit.Text = "Edit";
+            edit.HorizontalOptions = LayoutOptions.End;
+            edit.VerticalOptions = LayoutOptions.Center;
+
+            edit.Clicked += (s, e) => { /*Button logic here*/ };
 
             Habits.Children.Add(habit);
             Habits.Children.Add(completed);
+            Habits.Children.Add(edit);
 
             // Clears all the entry fields so you don't have to manually delete the text to add a new habit
             NameEntry.Text = "";
@@ -80,12 +132,11 @@ namespace HabitTracker
             CheckForEmptyHabits();
         }
 
-        private bool CheckForEmptyHabits()
+        private void CheckForEmptyHabits()
         {
             if (allHabits.Count() == 0)
             {
                 EmptyMessage.IsVisible = true;
-                return true;
             }
             EmptyMessage.IsVisible = false;
             return false;
