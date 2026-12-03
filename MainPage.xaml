@@ -9,31 +9,23 @@
             Spacing="25">
 
             <Label
-                Text="Log in!"
+                Text="Make or Break it!"
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level1"
                 Padding="45"
                 FontSize="50"/>
-
-            <Entry 
-                x:Name="UserInput"
-                Placeholder="Enter a username"
-                WidthRequest="500"
-                FontSize="20"
-                Margin="15"/>
-
-            <Entry 
-                x:Name="PasswordInput"
-                Placeholder="Enter a password"
-                WidthRequest="500"
-                FontSize="20"
-                IsPassword="True"
-                Margin="15"/>
+            
+            <Image
+                x:Name="LogoImage"
+                Source="enter_name.png"
+                SemanticProperties.Description="Cute dot net bot waving hi to you!"
+                HeightRequest="200"
+                HorizontalOptions="Center" />
 
             <Button
                 x:Name="LoginBtn"
-                Text="Log in" 
-                SemanticProperties.Hint="Logs you in"
+                Text="Log in here!" 
+                SemanticProperties.Hint="Goes to login page"
                 Clicked="OnLoginClicked"
                 HorizontalOptions="Fill" 
                 MaximumWidthRequest="300"
@@ -42,7 +34,7 @@
             <Button
                 x:Name="GotToSignupBtn"
                 Text="Don't have an account? Sign up!" 
-                SemanticProperties.Hint="Creates a new account"
+                SemanticProperties.Hint="Goes to signup page"
                 Clicked="OnSignUpClicked"
                 HorizontalOptions="Fill" 
                 MaximumWidthRequest="300"
