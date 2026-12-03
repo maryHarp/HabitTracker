@@ -1,5 +1,4 @@
-﻿using HabitTracker.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -14,17 +13,17 @@ namespace HabitTracker
             await Shell.Current.GoToAsync(nameof(EditPage));
         }
 
-        public bool ChangeHabitName(string name)
+        public bool ChangeHabitName(/*Habit habit, */string name )
         {
-            bool validated = Habit.IsValidHabitName(name);
-            if (validated)
+            if (string.IsNullOrWhiteSpace(name))
             {
-                // get the specific habit out of list to change the name
-                // habit.Name = name;
+                throw new ArgumentException("New habit name cannot be null, empty, or whitespace.");
+            } else
+            {
+                // habit.SetName(name);
                 return true;
             }
-            else return false;
-
         }
+
     }
 }

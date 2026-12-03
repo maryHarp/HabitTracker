@@ -6,22 +6,29 @@
 
     <Grid RowDefinitions="5*, *" Margin="10">
         <Border Grid.Row="0" Margin="30, 20">
-            <FlexLayout x:Name="Habits" Direction="Column" Wrap="Wrap">
-                <Label 
-                    x:Name="EmptyMessage" 
-                    Text="You don't have any habits :(&#10;Go ahead and create a new one!"
-                    TextColor="Gray"
-                    FontSize="30"
-                    VerticalTextAlignment="Center"
-                    HorizontalTextAlignment="Center"
-                    />
-            </FlexLayout>
+            <VerticalStackLayout>
+                <FlexLayout x:Name="MessageAndButton" Direction="Column" Wrap="Wrap">
+                    <Label 
+                        x:Name="EmptyMessage" 
+                        Text="You don't have any habits :(&#10;Go ahead and create a new one!"
+                        TextColor="Gray"
+                        FontSize="30"
+                        VerticalTextAlignment="Center"
+                        HorizontalTextAlignment="Center"
+                        />
+                    <Button Text="Edit" FontSize="18" Pressed="EditButton_Pressed"/>
+                </FlexLayout>
+                
+                <FlexLayout x:Name="Habits" Direction="Column" Wrap="Wrap">
+                    
+                </FlexLayout>
+            </VerticalStackLayout>
         </Border>
 
         <FlexLayout Grid.Row="1" Direction="Row" JustifyContent="SpaceEvenly">
-            <Entry x:Name="NameEntry" Placeholder="Enter Name" WidthRequest="350" FontSize="28" />
-            <Entry x:Name="DescriptionEntry" Placeholder="Enter Description" WidthRequest="350" FontSize="28" />
-            <Entry x:Name="FrequencyEntry" Placeholder="Enter Frequency" WidthRequest="350" FontSize="28" />
+            <Entry x:Name="NameEntry" Placeholder="Name" WidthRequest="350" FontSize="28" />
+            <Entry x:Name="DescriptionEntry" Placeholder="Description" WidthRequest="350" FontSize="28" />
+            <Entry x:Name="FrequencyEntry" Placeholder="# of Days per week" WidthRequest="350" FontSize="28" />
             <Button Text="Add Habit" FontSize="28" Pressed="AddHabit_Pressed"/>
         </FlexLayout>
 
