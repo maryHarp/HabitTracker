@@ -15,8 +15,6 @@ namespace HabitTracker.Models
         private const float MaxProgress = 100.0f;
         private const int DeactivateChecker = 7;
         private const float ProgressChecker = 80.0f;
-
-        private int _streak;
         private readonly List<DateTime> _completionDates;
 
         public Habit(string name, string description, int frequency)
@@ -103,13 +101,14 @@ namespace HabitTracker.Models
         [BsonElement("creationDate")]
         public DateTime CreationDate { get; set; }
 
+        [BsonElement("streak")]
         public int Streak
         {
-            get { return _streak; }
+            get;
             set
             {
                 if (value < 0) throw new ArgumentException("Streak cannot go below 0.");
-                _streak = value;
+                field = value;
             }
         }
         
