@@ -160,7 +160,34 @@ namespace HabitTracker
                 tapGesture.Tapped += Selecter_Tapped;
                 habitLabel.GestureRecognizers.Add(tapGesture);
 
+                // Adds a checkbox to the left of the habit (doesn't do anything yet)
+                CheckBox completed = new CheckBox();
+                completed.IsChecked = false;
+                completed.Color = Colors.Purple;
+                completed.HorizontalOptions = LayoutOptions.End;
+                completed.VerticalOptions = LayoutOptions.Start;
+                completed.CheckedChanged += (s, e) =>
+                {
+                    bool isChecked = e.Value;
+
+                    if (isChecked)
+                    {
+                        habit.Streak = habit.Streak + 1;
+                        habitLabel.BackgroundColor = Colors.Green;
+                        formattedString.Spans.RemoveAt(formattedString.Spans.Count - 1);
+                        formattedString.Spans.Add(new Span { Text = $"\nStreak: {habit.Streak} Days", FontSize = 11 });
+                    }
+                    else
+                    {
+                        habit.Streak = habit.Streak - 1;
+                        habitLabel.BackgroundColor = Colors.Purple;
+                        formattedString.Spans.RemoveAt(formattedString.Spans.Count - 1);
+                        formattedString.Spans.Add(new Span { Text = $"\nStreak: {habit.Streak} Days", FontSize = 11 });
+                    }
+                };
+
                 Habits.Children.Add(habitLabel);
+                Habits.Children.Add(completed);
 
             }
 
