@@ -5,16 +5,16 @@ using System.Text;
 
 namespace HabitTracker.Models
 {
-    public class HabitCollection
+    public class UserCollection
     {
-        private static List<Habit> _habitList = new List<Habit>();
+        private static List<User> _userList = new List<User>();
 
-        public HabitCollection()
+        public UserCollection()
         {
-            _habitList = LoadList();
+            _userList = LoadList();
         }
 
-        private static List<Habit> LoadList()
+        private static List<User> LoadList()
         {
             throw new NotImplementedException();
             // TODO: Connect to MongoDB
@@ -45,7 +45,7 @@ namespace HabitTracker.Models
 
         public static async Task<bool> DeleteHabit(Habit habit, int index)
         {
-            if (habit == null || index == 0 || index >= _habitList.Count)
+            if (habit == null || index == 0 || index >= _userList.Count)
                 return false;
 
 
@@ -54,7 +54,7 @@ namespace HabitTracker.Models
 
             if (userConfirmed)
             {
-                _habitList.RemoveAt(index);
+                _userList.RemoveAt(index);
 
                 //update save
 
