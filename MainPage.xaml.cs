@@ -1,4 +1,5 @@
 ﻿using HabitTracker.Models;
+using Windows.Graphics.Display;
 
 namespace HabitTracker
 {
@@ -55,6 +56,11 @@ namespace HabitTracker
             habit.FormattedText = formattedString;
             habit.HorizontalTextAlignment = TextAlignment.Center;
             habit.LineBreakMode = LineBreakMode.WordWrap;
+            habit.BindingContext = newHabit;
+
+            var tapGesture = new TapGestureRecognizer();
+            tapGesture.Tapped += Selecter_Tapped;
+            habit.GestureRecognizers.Add(tapGesture);
 
             // Adds a checkbox to the left of the habit (doesn't do anything yet)
             CheckBox completed = new CheckBox();
@@ -109,12 +115,12 @@ namespace HabitTracker
                 habitLabel.LineBreakMode = LineBreakMode.WordWrap;
 
                 habitLabel.BindingContext = habit;
-
-                Habits.Children.Add(habitLabel);
-
                 var tapGesture = new TapGestureRecognizer();
                 tapGesture.Tapped += Selecter_Tapped;
                 habitLabel.GestureRecognizers.Add(tapGesture);
+
+                Habits.Children.Add(habitLabel);
+
             }
 
         }
@@ -131,7 +137,7 @@ namespace HabitTracker
                         lbl.BackgroundColor = Colors.Purple;
                 }
 
-                tappedLabel.BackgroundColor = Colors.LightCyan;
+                tappedLabel.BackgroundColor = Colors.BlueViolet;
             }
         }
 
@@ -141,6 +147,11 @@ namespace HabitTracker
 
             navHabit["HabitToEdit"] = selectedHabit;
             await Shell.Current.GoToAsync(nameof(EditPage), navHabit);
+        }
+
+        protected override void OnAppearing()
+        {
+            if(allHabits.Count > 0) DisplayAllHabits();
         }
     }
 }
