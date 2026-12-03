@@ -17,6 +17,10 @@ namespace HabitTracker.Models
         private const float ProgressChecker = 80.0f;
         private readonly List<DateTime> _completionDates;
 
+        private string _name;
+
+        private int _streak;
+
         public Habit(string name, string description, int frequency)
         {
             Name = name;
@@ -35,8 +39,12 @@ namespace HabitTracker.Models
         [BsonElement("name")]
         public string Name
         {
-            get;
-            set { if (IsValidHabitName(value)) field = value; }
+            get { return _name; }
+            set
+            {
+                if (IsValidHabitName(value))
+                    _name = value;
+            }
         }
 
         public static bool IsValidHabitName(string newName)
@@ -97,20 +105,10 @@ namespace HabitTracker.Models
                 field = value;
             }
         }
-
         [BsonElement("creationDate")]
         public DateTime CreationDate { get; set; }
 
         [BsonElement("streak")]
-        public int Streak
-        {
-            get;
-            set
-            {
-                if (value < 0) throw new ArgumentException("Streak cannot go below 0.");
-                field = value;
-            }
-        }
         
         public IReadOnlyList<DateTime> CompletionDates => _completionDates.AsReadOnly();
         
@@ -133,6 +131,16 @@ namespace HabitTracker.Models
             DateTime yesterday = DateTime.UtcNow.Date.AddDays(-1);
             return _completionDates.Contains(yesterday);
         }
+        public int Streak
+        {
+            get { return _streak; }
+            set
+            {
+                if (value < 0) throw new ArgumentException("Streak cannot go below 0.");
+                _streak = value;
+            }
+        }
+
 
         private int ActiveDaysTotal()
         {
