@@ -1,28 +1,28 @@
 ﻿using ABI.Windows.ApplicationModel.Activation;
+using MongoDB.Bson;
+using MongoDB.Bson.Serialization.Attributes;
+using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Windows.Media.Protection.PlayReady;
+using WinRT.HabitTrackerVtableClasses;
 
 namespace HabitTracker.Models
 {
     public class HabitCollection
     {
-        private static List<Habit> _habitList = new List<Habit>();
+        private List<Habit> _habits;
+        public HabitCollection() { _habits = null; }
 
-        public HabitCollection()
+        public static void LoadList()
         {
-            _habitList = LoadList();
-        }
-
-        private static List<Habit> LoadList()
-        {
-            List<Habit> habits = [
+            _habits = new List<Habit> { 
                 new Habit("Stop Smoking", "Stop smoking for 3 days of the week", 3),
                 new Habit("Workout", "Go to the gym for 2 days of the week for an hour minimum", 2),
                 new Habit("Sleep for 8 hours", "Do at least 5 days of the week", 5)
-                ];
+            };
 
-            return habits;
             //throw new NotImplementedException();
             // TODO: Connect to MongoDB
             // If list is null, make empty
@@ -52,7 +52,7 @@ namespace HabitTracker.Models
 
         public static async Task<bool> DeleteHabit(Habit habit, int index)
         {
-            if (habit == null || index == 0 || index >= _habitList.Count)
+            if (habit == null || index == 0 || index >= _habits.Count)
                 return false;
 
 
@@ -61,7 +61,7 @@ namespace HabitTracker.Models
 
             if (userConfirmed)
             {
-                _habitList.RemoveAt(index);
+                _habits.RemoveAt(index);
 
                 //update save
 
