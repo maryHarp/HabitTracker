@@ -53,11 +53,7 @@ namespace HabitTracker.Models
         [BsonElement("description")]
         public string Description
         {
-<<<<<<< HEAD
             get;
-=======
-            get { return _description; }
->>>>>>> ff3fc06937180b0817bf43b600aa684b5a5fd4bb
             set
             {
                 if (string.IsNullOrWhiteSpace(value)) throw new ArgumentException("Description cannot be null or blank.");
@@ -68,11 +64,7 @@ namespace HabitTracker.Models
         [BsonElement("frequency")]
         public int Frequency
         {
-<<<<<<< HEAD
             get;
-=======
-            get { return _frequency; }
->>>>>>> ff3fc06937180b0817bf43b600aa684b5a5fd4bb
             set
             {
                 if (value < MinFrequency || value > MaxFrequency) throw new ArgumentException("Frequency must be between 1 and 7 (inclusive).");
@@ -108,10 +100,9 @@ namespace HabitTracker.Models
             }
         }
 
-<<<<<<< HEAD
         [BsonElement("creationDate")]
         public DateTime CreationDate { get; set; }
-=======
+
         public int Streak
         {
             get { return _streak; }
@@ -121,13 +112,8 @@ namespace HabitTracker.Models
                 _streak = value;
             }
         }
-
-        public DateTime CreationDate { get; private set; }
->>>>>>> ff3fc06937180b0817bf43b600aa684b5a5fd4bb
-
         
         public IReadOnlyList<DateTime> CompletionDates => _completionDates.AsReadOnly();
-
         
         public void RecordCompletion(DateTime? completionDate = null)
         {
@@ -138,7 +124,6 @@ namespace HabitTracker.Models
                 _completionDates.Add(targetDate);
             }
         }
-
         
         public bool IsCompletedToday()
         {
