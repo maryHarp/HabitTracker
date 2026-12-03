@@ -139,7 +139,6 @@ namespace HabitTracker
                 EmptyMessage.IsVisible = true;
             }
             EmptyMessage.IsVisible = false;
-            return false;
         }
 
         public void DisplayAllHabits()
