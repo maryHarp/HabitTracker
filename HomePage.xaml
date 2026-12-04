@@ -19,7 +19,7 @@
                     <Button Text="Edit" FontSize="18" Pressed="EditButton_Pressed"/>
                 </FlexLayout>
 
-                <FlexLayout x:Name="Habits" Direction="Column" Wrap="Wrap"/>
+                <FlexLayout x:Name="Habits" Direction="Row" Wrap="Wrap"/>
             </VerticalStackLayout>
         </Border>
 
