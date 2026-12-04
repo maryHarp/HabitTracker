@@ -1,90 +1,53 @@
-﻿using HabitTracker.Models;
-
-namespace HabitTracker
+﻿namespace HabitTracker
 {
     public partial class MainPage : ContentPage
     {
-
+        int imageNumber = 0;
         public MainPage()
         {
             InitializeComponent();
-            CheckForEmptyHabits();
+            ImageRotation();
         }
 
-        // Data types
-        int setFrequency;
-        string setName;
-        string setDescription;
-        List<Habit> allHabits = new();
-        private async void AddHabit_Pressed(object? sender, EventArgs e)
+        private void ImageRotation()
         {
-            // Make sure datatypes aren't null or whitespace
-            if (!string.IsNullOrWhiteSpace(NameEntry.Text))
+            if (imageNumber == 6)
             {
-                setName = NameEntry.Text;
+                imageNumber = 1;
             }
             else
             {
                 await DisplayAlertAsync("Error", "Please enter a name for your habit.", "OK");
                 return;
+                imageNumber++;
             }
 
-            for (int i = 0; i < allHabits.Count; i++)
+            if (imageNumber == 1)
             {
                 if (allHabits[i].Name == setName)
                 {
                     await DisplayAlertAsync("Error", "Please enter a unique name for your habit.", "OK");
                     return;
                 }
+                LogoImage.Source = "enter_name.png";
             }
-
-            if (!string.IsNullOrWhiteSpace(DescriptionEntry.Text))
+            else if (imageNumber == 2)
             {
-                setDescription = DescriptionEntry.Text;
+                LogoImage.Source = "enter_description.png";
             }
-            else
+            else if (imageNumber == 3)
             {
                 await DisplayAlertAsync("Error", "Please enter a description for your habit.", "OK");
                 return;
+                LogoImage.Source = "enter_days.png";
             }
-
-
-            setFrequency = (Int32.TryParse(FrequencyEntry.Text, out setFrequency) ? setFrequency : 1);
-            if (!(setFrequency > 0 && setFrequency < 8))
+            else if (imageNumber == 4)
             {
                 await DisplayAlertAsync("Error", "Please enter a number between 1 and 7 for your habit's frequency.", "OK");
                 return;
+                LogoImage.Source = "add_habit.png";
             }
-
-            Habit newHabit = new Habit(setName, setDescription, setFrequency);
-
-            FormattedString formattedString = new FormattedString();
-
-            allHabits.Add(newHabit);
-
-            // Makes the habits look nice
-            formattedString.Spans.Add(new Span { Text = newHabit.Name + "\n", FontSize = 28, FontAttributes = FontAttributes.Bold });
-            formattedString.Spans.Add(new Span { Text = newHabit.Description, FontSize = 16 });
-            formattedString.Spans.Add(new Span { Text = "\nHow many days a week: " + newHabit.Frequency, FontSize = 11 });
-            formattedString.Spans.Add(new Span { Text = $"\nStreak: {newHabit.Streak} Days", FontSize = 11 });
-
-            // Adds a new Label with the Habit's text
-            Label habit = new Label();
-            habit.Margin = new Thickness(10);
-            habit.WidthRequest = 1000;
-            habit.HeightRequest = 100;
-            habit.BackgroundColor = Colors.Purple;
-            habit.FormattedText = formattedString;
-            habit.HorizontalTextAlignment = TextAlignment.Center;
-            habit.LineBreakMode = LineBreakMode.WordWrap;
-
-            // Adds a checkbox to the left of the habit (doesn't do anything yet)
-            CheckBox completed = new CheckBox();
-            completed.IsChecked = false;
-            completed.Color = Colors.Purple;
-            completed.HorizontalOptions = LayoutOptions.End;
-            completed.VerticalOptions = LayoutOptions.Start;
-            completed.CheckedChanged += (s, e) =>
+            else if (imageNumber == 5)
             {
                 bool isChecked = e.Value;
 
@@ -175,43 +138,26 @@ namespace HabitTracker
             if (allHabits.Count() == 0)
             {
                 EmptyMessage.IsVisible = true;
+                LogoImage.Source = "habit_information.png";
             }
-            else
+            else if (imageNumber == 6)
             {
-                EmptyMessage.IsVisible = false;
+                LogoImage.Source = "habit_complete.png";
             }
-        }
 
-        public void DisplayAllHabits()
-        {
-            Habits.Children.Clear();
-
-            foreach (Habit habit in allHabits)
+            Device.StartTimer(TimeSpan.FromSeconds(5), () =>
             {
-                FormattedString formattedString = new FormattedString();
-
-                formattedString.Spans.Add(new Span { Text = habit.Name + "\n", FontSize = 28, FontAttributes = FontAttributes.Bold });
-                formattedString.Spans.Add(new Span { Text = habit.Description, FontSize = 16 });
-                formattedString.Spans.Add(new Span { Text = "\nHow many days a week: " + habit.Frequency, FontSize = 11 });
-
-                // Adds a new Label with the Habit's text
-                Label habitLabel = new Label();
-                habitLabel.Margin = new Thickness(10);
-                habitLabel.WidthRequest = 1000;
-                habitLabel.HeightRequest = 100;
-                habitLabel.BackgroundColor = Colors.Purple;
-                habitLabel.FormattedText = formattedString;
-                habitLabel.HorizontalTextAlignment = TextAlignment.Center;
-                habitLabel.LineBreakMode = LineBreakMode.WordWrap;
-
-                Habits.Children.Add(habitLabel);
-            }
-
+                ImageRotation();
+                return false;
+            });
         }
-
-        private void Button_Pressed(object sender, EventArgs e)
+        private async void OnLoginClicked(object? sender, EventArgs e)
         {
-
+            await Navigation.PushAsync(new Login());
+        }
+        private async void OnSignUpClicked(object? sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new SignUpPage());
         }
     }
 }

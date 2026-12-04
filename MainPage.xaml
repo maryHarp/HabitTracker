@@ -1,7 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="HabitTracker.MainPage">
 
     <Grid RowDefinitions="5*, *" Margin="10">
@@ -17,13 +16,44 @@
                     />
             </FlexLayout>
         </Border>
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
 
-        <FlexLayout Grid.Row="1" Direction="Row" JustifyContent="SpaceEvenly">
-            <Entry x:Name="NameEntry" Placeholder="Name" WidthRequest="350" FontSize="28" />
-            <Entry x:Name="DescriptionEntry" Placeholder="Description" WidthRequest="350" FontSize="28" />
-            <Entry x:Name="FrequencyEntry" Placeholder="# of Days per week" WidthRequest="350" FontSize="28" />
-            <Button Text="Add Habit" FontSize="28" Pressed="AddHabit_Pressed"/>
-        </FlexLayout>
+            <Label
+                Text="Make or Break it!"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1"
+                Padding="45"
+                FontSize="50"/>
+            
+            <Image
+                x:Name="LogoImage"
+                Source="enter_name.png"
+                SemanticProperties.Description="Cute dot net bot waving hi to you!"
+                HeightRequest="200"
+                HorizontalOptions="Center" />
 
-    </Grid>
+            <Button
+                x:Name="LoginBtn"
+                Text="Log in here!" 
+                SemanticProperties.Hint="Goes to login page"
+                Clicked="OnLoginClicked"
+                HorizontalOptions="Fill" 
+                MaximumWidthRequest="300"
+                Margin="15"/>
+
+            <Button
+                x:Name="GotToSignupBtn"
+                Text="Don't have an account? Sign up!" 
+                SemanticProperties.Hint="Goes to signup page"
+                Clicked="OnSignUpClicked"
+                HorizontalOptions="Fill" 
+                MaximumWidthRequest="300"
+                Margin="15"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
 </ContentPage>

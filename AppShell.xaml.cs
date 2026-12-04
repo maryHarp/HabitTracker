@@ -6,7 +6,7 @@
         {
             InitializeComponent();
 
-            Routing.RegisterRoute("EditPage", typeof(EditPage));
+            //Routing.RegisterRoute("EditPage", typeof(EditPage));
         }
     }
 }

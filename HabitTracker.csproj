@@ -63,14 +63,15 @@
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
-		<PackageReference Include="Realm" Version="20.1.0" />
+		<PackageReference Include="MongoDB.Driver" Version="3.14.1" />
+		<PackageReference Include="MongoDB.Driver.Core" Version="2.30.0" />
 	</ItemGroup>
 
 	<ItemGroup>
 	  <MauiXaml Update="EditOptions.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="EditPage.xaml">
+	  <MauiXaml Update="Login.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>
