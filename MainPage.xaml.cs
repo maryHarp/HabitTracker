@@ -53,11 +53,11 @@
         }
         private async void OnLoginClicked(object? sender, EventArgs e)
         {
-            await Navigation.PushAsync(new Login());
+            await Shell.Current.GoToAsync(nameof(Login));
         }
         private async void OnSignUpClicked(object? sender, EventArgs e)
         {
-            await Navigation.PushAsync(new SignUpPage());
+            await Shell.Current.GoToAsync(nameof(SignUpPage));
         }
     }
 }
