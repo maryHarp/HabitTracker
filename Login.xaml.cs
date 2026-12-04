@@ -15,10 +15,10 @@ public partial class Login : ContentPage
             return;
         }
 
-        await Navigation.PushAsync(new HomePage());
+        await Shell.Current.GoToAsync(nameof(HomePage));
     }
     private async void OnSignUpClicked(object? sender, EventArgs e)
     {
-        await Navigation.PushAsync(new SignUpPage());
+        await Shell.Current.GoToAsync(nameof(SignUpPage));
     }
 }

@@ -20,6 +20,6 @@ public partial class SignUpPage : ContentPage
             await DisplayAlert("Error", "Passwords do not match.", "OK");
             return;
         }
-        await Navigation.PushAsync(new HomePage());
+        await Shell.Current.GoToAsync(nameof(HomePage));
     }
 }
