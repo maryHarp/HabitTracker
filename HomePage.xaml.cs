@@ -100,6 +100,59 @@ public partial class HomePage : ContentPage
                 habit.BackgroundColor = Colors.Green;
                 formattedString.Spans.RemoveAt(formattedString.Spans.Count - 1);
                 formattedString.Spans.Add(new Span { Text = $"\nStreak: {newHabit.Streak} Days", FontSize = 11 });
+                switch (newHabit.Streak)
+                {
+                    case 1:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve completed your first habit!", "OK");
+                        break;
+                    case 7:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept your streak up for an entire week, keep it up!", "OK");
+                        break;
+                    case 14:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve achieved a 2 week streak! That is incredibly impressive!", "OK");
+                        break;
+                    case 30:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for an entire month! You’re on fire!", "OK");
+                        break;
+                    case 60:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 2 entire months! You’re doing a great job!", "OK");
+                        break;
+                    case 90:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 3 entire months! You’re doing an incredible job!", "OK");
+                        break;
+                    case 120:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 4 entire months! You’re doing an amazing job!", "OK");
+                        break;
+                    case 150:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 5 entire months! You’re doing a stupendous job!", "OK");
+                        break;
+                    case 180:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 6 entire months! That’s half a year!", "OK");
+                        break;
+                    case 210:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 7 entire months! You’re past the half-way point now! ", "OK");
+                        break;
+                    case 240:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 8 entire months! That’s incredibly impressive, you’re on absolute fire!", "OK");
+                        break;
+                    case 270:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 9 entire months! That’s incredibly impressive, you’re doing an absolutely incredible job!", "OK");
+                        break;
+                    case 300:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 10 entire months! That’s incredibly impressive, you’re doing an absolutely amazing job!", "OK");
+                        break;
+                    case 330:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 11 entire months! That’s incredibly impressive, you’re doing an absolutely stupendous job!", "OK");
+                        break;
+                    case 365:
+                        DisplayAlertAsync($"{newHabit.Name}", "The year long streak has been achieved! You’re unstoppable at this point! Keep up the amazing work!", "OK");
+                        break;
+                    case 730:
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 2 entire years! You're a habit master!", "OK");
+                        break;
+                }
+                    ;
+
             }
             else
             {
