@@ -17,11 +17,11 @@ namespace HabitTracker.Models
 
         public static void LoadList()
         {
-            _habits = new List<Habit> { 
-                new Habit("Stop Smoking", "Stop smoking for 3 days of the week", 3),
-                new Habit("Workout", "Go to the gym for 2 days of the week for an hour minimum", 2),
-                new Habit("Sleep for 8 hours", "Do at least 5 days of the week", 5)
-            };
+            //_habits = new List<Habit> { 
+            //    new Habit("Stop Smoking", "Stop smoking for 3 days of the week", 3),
+            //    new Habit("Workout", "Go to the gym for 2 days of the week for an hour minimum", 2),
+            //    new Habit("Sleep for 8 hours", "Do at least 5 days of the week", 5)
+            //};
 
             //throw new NotImplementedException();
             // TODO: Connect to MongoDB
@@ -52,7 +52,7 @@ namespace HabitTracker.Models
 
         public static async Task<bool> DeleteHabit(Habit habit, int index)
         {
-            if (habit == null || index == 0 || index >= _habits.Count)
+            //if (habit == null || index == 0 || index >= _habits.Count)
                 return false;
 
 
@@ -61,7 +61,7 @@ namespace HabitTracker.Models
 
             if (userConfirmed)
             {
-                _habits.RemoveAt(index);
+                //_habits.RemoveAt(index);
 
                 //update save
 

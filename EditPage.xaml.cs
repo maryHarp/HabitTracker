@@ -37,6 +37,7 @@ namespace HabitTracker
                 habitToEdit.Description = DescriptionEntry.Text;
             }
             int Frequency;
+
             Int32.TryParse(FrequencyEntry.Text, out Frequency);
             if ( Frequency <= 7 && Frequency >= 1)
             {
