@@ -7,7 +7,7 @@ namespace HabitTracker.Models
 {
     public class UserCollection
     {
-        private static List<User> _userList = new List<User>();
+        private List<User> _userList = new List<User>();
 
         public UserCollection()
         {
@@ -38,30 +38,24 @@ namespace HabitTracker.Models
             //          save to database entirely. 
         }
 
-        public static void AddHabit(Habit habit)
+        public bool LoginValidation(User attemptedLogin)
         {
-            // TODO: Paxton's Functionality
-        }
-
-        public static async Task<bool> DeleteHabit(Habit habit, int index)
-        {
-            if (habit == null || index == 0 || index >= _userList.Count)
-                return false;
-
-
-            //handle with ui to comfirm
-            bool userConfirmed = true;
-
-            if (userConfirmed)
+            //loops through created and saved logins to match user and pass to the attempted login
+            //returns true if found
+            foreach(User savedUser in _userList)
             {
-                _userList.RemoveAt(index);
-
-                //update save
-
-                return true;
+                if(savedUser.Username == attemptedLogin.Username &&
+                    savedUser.Password == attemptedLogin.Password)
+                {
+                    return true;
+                }
             }
             return false;
+
         }
+
+
+        
     }
 
 }
