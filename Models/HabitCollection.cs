@@ -13,12 +13,7 @@ namespace HabitTracker.Models
 {
     public class HabitCollection
     {
-<<<<<<< HEAD
-        private List<Habit> _habits;
-        public HabitCollection() { _habits = new List<Habit>; }
-=======
         public ObservableCollection<Habit> _habits { get; } = new();
->>>>>>> 7306aedae2118ca7a1fc4ef21839410b66acb469
 
         private static void LoadList()
         {
