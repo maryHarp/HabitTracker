@@ -7,13 +7,15 @@ namespace HabitTracker.Models
 {
     public class Services
     {
-        private const string FileName = "user_data.txt";
+        private const string UserFileName = "user_data.txt";
+        private const string HabitFileName = "habit_data.txt";
         private const string FolderName = "MakeOrBreakIt";
-        private static readonly List<string> Items = new();
+        private static readonly List<string> Users = new();
+        private static readonly List<string> Habits = new();
 
         public Services()
         {
-            Save(GetFilePath(), Items);
+            Save(GetFilePath(), Users);
         }
 
         private static readonly JsonSerializerOptions Options = new()
@@ -38,7 +40,7 @@ namespace HabitTracker.Models
             string root = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
             string folder = Path.Combine(root, FolderName);
             Directory.CreateDirectory(folder);
-            return Path.Combine(folder, FileName);
+            return Path.Combine(folder, UserFileName);
         }
 
         public static void Save(string path, List<string> items)
@@ -51,5 +53,6 @@ namespace HabitTracker.Models
             if (File.Exists(path)) return new List<string>(File.ReadAllLines(path));
             else return new List<string>();
         }
+
     }
 }
