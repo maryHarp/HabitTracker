@@ -4,10 +4,11 @@
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="HabitTracker.HomePage">
 
-    <Grid RowDefinitions="5*, *" Margin="10">
+    <ScrollView>
+        <Grid RowDefinitions="5*, *" Margin="10">
         <Label x:Name="WelcomeMessage" 
                Text="Welcome, User!" 
-               FontSize="40" 
+               FontSize="30" 
                HorizontalTextAlignment="Center"/>
         <Border Grid.Row="0" Margin="30, 70, 30, 20">
             <VerticalStackLayout>
@@ -19,8 +20,7 @@
                         TextColor="Gray"
                         FontSize="30"
                         VerticalTextAlignment="Center"
-                        HorizontalTextAlignment="Center"
-                        />
+                        HorizontalTextAlignment="Center"/>
                     <Button Text="Edit" FontSize="18" Pressed="EditButton_Pressed"/>
                 </FlexLayout>
 
@@ -36,4 +36,5 @@
         </FlexLayout>
 
     </Grid>
+    </ScrollView>
 </ContentPage>
