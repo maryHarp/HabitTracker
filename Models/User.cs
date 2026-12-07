@@ -7,6 +7,7 @@ namespace HabitTracker.Models
 {
     public class User
     {
+        private static int Count = 0;
         private string _email;
         private string _username;
         private string _password;
@@ -18,8 +19,10 @@ namespace HabitTracker.Models
             _email = email;
             _username = user;
             _password = password;
-            _habits = habits;
+            _habits = new HabitCollection();
         }
+
+        public int Id { get; set; } = Count++;
 
         public string Email
         {

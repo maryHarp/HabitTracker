@@ -7,8 +7,15 @@ namespace HabitTracker.Models
 {
     public class Services
     {
-        private const string FileName = "user_data.json";
-        private const string FolderName = "MakeItOrBreakIt";
+        private const string FileName = "user_data.txt";
+        private const string FolderName = "MakeOrBreakIt";
+        private static readonly List<string> Items = new();
+
+        public Services()
+        {
+            Save(GetFilePath(), Items);
+        }
+
         private static readonly JsonSerializerOptions Options = new()
         {
             WriteIndented = true,
@@ -34,6 +41,15 @@ namespace HabitTracker.Models
             return Path.Combine(folder, FileName);
         }
 
+        public static void Save(string path, List<string> items)
+        {
+            File.WriteAllLines(path, items);
+        }
 
+        public static List<string> Load(string path)
+        {
+            if (File.Exists(path)) return new List<string>(File.ReadAllLines(path));
+            else return new List<string>();
+        }
     }
 }

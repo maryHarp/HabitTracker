@@ -4,6 +4,7 @@ using MongoDB.Bson.Serialization.Attributes;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 using Windows.Media.Protection.PlayReady;
 using WinRT.HabitTrackerVtableClasses;
@@ -12,22 +13,16 @@ namespace HabitTracker.Models
 {
     public class HabitCollection
     {
+<<<<<<< HEAD
         private List<Habit> _habits;
-        public HabitCollection() { _habits = null; }
+        public HabitCollection() { _habits = new List<Habit>; }
+=======
+        public ObservableCollection<Habit> _habits { get; } = new();
+>>>>>>> 7306aedae2118ca7a1fc4ef21839410b66acb469
 
-        public static void LoadList()
+        private static void LoadList()
         {
-            //_habits = new List<Habit> { 
-            //    new Habit("Stop Smoking", "Stop smoking for 3 days of the week", 3),
-            //    new Habit("Workout", "Go to the gym for 2 days of the week for an hour minimum", 2),
-            //    new Habit("Sleep for 8 hours", "Do at least 5 days of the week", 5)
-            //};
-
-            //throw new NotImplementedException();
-            // TODO: Connect to MongoDB
-            // If list is null, make empty
-            // TODO: Grab user and pull correct habit collection
-            // If list is empty, maybe prompt user that there are none and to create one as a suggestion
+            throw new NotImplementedException();
         }
 
         private static void SaveList()
@@ -45,29 +40,21 @@ namespace HabitTracker.Models
             //          save to database entirely. 
         }
 
-        public static void AddHabit(Habit habit)
+        public void AddHabit(Habit habit)
         {
-            // TODO: Paxton's Functionality
+            _habits.Add(habit);
         }
 
-        public static async Task<bool> DeleteHabit(Habit habit, int index)
+        public void DeleteHabit(Habit habitToDelete)
         {
-            //if (habit == null || index == 0 || index >= _habits.Count)
-                return false;
+            var habitToRemove = _habits.FirstOrDefault(h => h.Name == habitToDelete.Name);
 
-
-            //handle with ui to comfirm
-            bool userConfirmed = true;
-
-            if (userConfirmed)
+            if (habitToRemove != null)
             {
-                //_habits.RemoveAt(index);
+                //update json file
+                _habits.Remove(habitToRemove);
 
-                //update save
-
-                return true;
             }
-            return false;
         }
     }
 
