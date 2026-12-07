@@ -4,6 +4,7 @@ using MongoDB.Bson.Serialization.Attributes;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 using Windows.Media.Protection.PlayReady;
 using WinRT.HabitTrackerVtableClasses;
@@ -12,8 +13,7 @@ namespace HabitTracker.Models
 {
     public class HabitCollection
     {
-        private List<Habit> _habits;
-        public HabitCollection() { _habits = null; }
+        public ObservableCollection<Habit> _habits { get; } = new();
 
         public static void LoadList()
         {
@@ -45,29 +45,21 @@ namespace HabitTracker.Models
             //          save to database entirely. 
         }
 
-        public static void AddHabit(Habit habit)
+        public void AddHabit(Habit habit)
         {
-            // TODO: Paxton's Functionality
+            _habits.Add(habit);
         }
 
-        public static async Task<bool> DeleteHabit(Habit habit, int index)
+        public void DeleteHabit(Habit habitToDelete)
         {
-            //if (habit == null || index == 0 || index >= _habits.Count)
-                return false;
+            var habitToRemove = _habits.FirstOrDefault(h => h.Name == habitToDelete.Name);
 
-
-            //handle with ui to comfirm
-            bool userConfirmed = true;
-
-            if (userConfirmed)
+            if (habitToRemove != null)
             {
-                //_habits.RemoveAt(index);
+                //update json file
+                _habits.Remove(habitToRemove);
 
-                //update save
-
-                return true;
             }
-            return false;
         }
     }
 

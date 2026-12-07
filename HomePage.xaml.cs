@@ -222,6 +222,7 @@ public partial class HomePage : ContentPage
 
     protected override async void OnAppearing()
     {
+        base.OnAppearing();
         if (allHabits.Count > 0) DisplayAllHabits();
 
         if (quotes.Count == 0)
@@ -317,5 +318,21 @@ public partial class HomePage : ContentPage
                 DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 2 entire years! You're a habit master!", "OK");
                 break;
         }
+    }
+    private async void DeleteButton_Pressed(object sender, EventArgs e)
+    {
+        if (selectedHabit == null)
+        {
+            DisplayAlert("Error", "Please select a habit to delete.", "OK");
+            return;
+        }
+
+        allHabits.Remove(selectedHabit);
+
+        selectedHabit = null;
+
+        DisplayAllHabits();
+
+        CheckforemptyHabits();
     }
 }
