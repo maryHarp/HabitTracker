@@ -4,13 +4,13 @@
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="HabitTracker.HomePage">
 
-    <ScrollView>
         <Grid RowDefinitions="5*, *" Margin="10">
         <Label x:Name="WelcomeMessage" 
                Text="Welcome, User!" 
                FontSize="30" 
                HorizontalTextAlignment="Center"/>
         <Border Grid.Row="0" Margin="30, 70, 30, 20">
+    <ScrollView>
             <VerticalStackLayout>
 
                 <FlexLayout x:Name="MessageAndButton" Direction="Column" Wrap="Wrap">
@@ -26,6 +26,7 @@
 
                 <FlexLayout x:Name="Habits" Direction="Row" Wrap="Wrap"/>
             </VerticalStackLayout>
+    </ScrollView>
         </Border>
 
         <FlexLayout Grid.Row="1" Direction="Row" JustifyContent="SpaceEvenly">
@@ -36,5 +37,4 @@
         </FlexLayout>
 
     </Grid>
-    </ScrollView>
 </ContentPage>
