@@ -5,8 +5,13 @@
              x:Class="HabitTracker.HomePage">
 
     <Grid RowDefinitions="5*, *" Margin="10">
-        <Border Grid.Row="0" Margin="30, 20">
+        <Label x:Name="WelcomeMessage" 
+               Text="Welcome, User!" 
+               FontSize="40" 
+               HorizontalTextAlignment="Center"/>
+        <Border Grid.Row="0" Margin="30, 70, 30, 20">
             <VerticalStackLayout>
+
                 <FlexLayout x:Name="MessageAndButton" Direction="Column" Wrap="Wrap">
                     <Label 
                         x:Name="EmptyMessage" 

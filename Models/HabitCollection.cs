@@ -15,20 +15,14 @@ namespace HabitTracker.Models
         private List<Habit> _habits;
         public HabitCollection() { _habits = null; }
 
-        public static void LoadList()
-        {
-            _habits = new List<Habit> { 
-                new Habit("Stop Smoking", "Stop smoking for 3 days of the week", 3),
-                new Habit("Workout", "Go to the gym for 2 days of the week for an hour minimum", 2),
-                new Habit("Sleep for 8 hours", "Do at least 5 days of the week", 5)
-            };
-
-            //throw new NotImplementedException();
-            // TODO: Connect to MongoDB
-            // If list is null, make empty
-            // TODO: Grab user and pull correct habit collection
-            // If list is empty, maybe prompt user that there are none and to create one as a suggestion
-        }
+        //public static void LoadList()
+        //{
+        //    _habits = new List<Habit> {
+        //        new Habit("Stop Smoking", "Stop smoking for 3 days of the week", 3),
+        //        new Habit("Workout", "Go to the gym for 2 days of the week for an hour minimum", 2),
+        //        new Habit("Sleep for 8 hours", "Do at least 5 days of the week", 5)
+        //    };//throw new NotImplementedException();// TODO: Connect to MongoDB// If list is null, make empty// TODO: Grab user and pull correct habit collection// If list is empty, maybe prompt user that there are none and to create one as a suggestion
+        //}
 
         private static void SaveList()
         {
@@ -50,25 +44,25 @@ namespace HabitTracker.Models
             // TODO: Paxton's Functionality
         }
 
-        public static async Task<bool> DeleteHabit(Habit habit, int index)
-        {
-            if (habit == null || index == 0 || index >= _habits.Count)
-                return false;
+        //public static async Task<bool> DeleteHabit(Habit habit, int index)
+        //{
+        //    if (habit == null || index == 0 || index >= _habits.Count)
+        //        return false;
 
 
-            //handle with ui to comfirm
-            bool userConfirmed = true;
+        //    //handle with ui to comfirm
+        //    bool userConfirmed = true;
 
-            if (userConfirmed)
-            {
-                _habits.RemoveAt(index);
+        //    if (userConfirmed)
+        //    {
+        //        _habits.RemoveAt(index);
 
-                //update save
+        //        //update save
 
-                return true;
-            }
-            return false;
-        }
+        //        return true;
+        //    }
+        //    return false;
+        //}
     }
 
 }
