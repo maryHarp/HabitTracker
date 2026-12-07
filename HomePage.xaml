@@ -34,6 +34,7 @@
             <Entry x:Name="DescriptionEntry" Placeholder="Description" WidthRequest="350" FontSize="28" />
             <Entry x:Name="FrequencyEntry" Placeholder="# of Days per week" WidthRequest="350" FontSize="28" />
             <Button Text="Add Habit" FontSize="28" Pressed="AddHabit_Pressed"/>
+            <Button Text="Delete Habit" FontSize="28" Pressed="DeleteButton_Pressed"/>
         </FlexLayout>
 
     </Grid>
