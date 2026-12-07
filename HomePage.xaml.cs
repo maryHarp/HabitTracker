@@ -1,4 +1,5 @@
 using HabitTracker.Models;
+using Windows.ApplicationModel.VoiceCommands;
 using Windows.Graphics.Display;
 
 namespace HabitTracker;
@@ -11,6 +12,7 @@ public partial class HomePage : ContentPage
     String setName = "";
     String setDescription = "";
     List<Habit> allHabits = new();
+    List<String> quotes = new();
     public HomePage()
 	{
 		InitializeComponent();
@@ -267,8 +269,47 @@ public partial class HomePage : ContentPage
         await Shell.Current.GoToAsync(nameof(EditPage), navHabit);
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         if (allHabits.Count > 0) DisplayAllHabits();
+
+        if (quotes.Count == 0)
+        {
+            await LoadQuotes();
+            ShowRandomQuote();
+        }
+    }
+
+    private async Task LoadQuotes()
+    {
+        try
+        {
+            using Stream fileString = await FileSystem.OpenAppPackageFileAsync("quotes.txt");
+            using StreamReader reader = new StreamReader(fileString);
+
+            string? line;
+            while ((line = await reader.ReadLineAsync()) != null)
+            {
+                if (!string.IsNullOrWhiteSpace(line))
+                {
+                    quotes.Add(line.Trim());
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("Error", $"Failed to load quotes: {ex.Message}", "OK");
+        }
+    }
+
+    private void ShowRandomQuote()
+    {
+        if (quotes.Count > 0)
+        {
+            Random random = new Random();
+            int index = random.Next(quotes.Count);
+            string randomQuote = quotes[index];
+            WelcomeMessage.Text = randomQuote;
+        }
     }
 }
