@@ -15,19 +15,9 @@ namespace HabitTracker.Models
     {
         public ObservableCollection<Habit> _habits { get; } = new();
 
-        public static void LoadList()
+        private static void LoadList()
         {
-            //_habits = new List<Habit> { 
-            //    new Habit("Stop Smoking", "Stop smoking for 3 days of the week", 3),
-            //    new Habit("Workout", "Go to the gym for 2 days of the week for an hour minimum", 2),
-            //    new Habit("Sleep for 8 hours", "Do at least 5 days of the week", 5)
-            //};
-
-            //throw new NotImplementedException();
-            // TODO: Connect to MongoDB
-            // If list is null, make empty
-            // TODO: Grab user and pull correct habit collection
-            // If list is empty, maybe prompt user that there are none and to create one as a suggestion
+            throw new NotImplementedException();
         }
 
         private static void SaveList()

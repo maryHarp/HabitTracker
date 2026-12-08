@@ -16,9 +16,6 @@ namespace HabitTracker.Models
         private const int DeactivateChecker = 7;
         private const float ProgressChecker = 80.0f;
         private readonly List<DateTime> _completionDates;
-
-        private string _name;
-
         private int _streak;
 
         public Habit(string name, string description, int frequency)
@@ -32,31 +29,18 @@ namespace HabitTracker.Models
             _completionDates = new List<DateTime>();
         }
 
-        [BsonId]
-        [BsonRepresentation(BsonType.ObjectId)]
-        public string? Id { get; set; } = null;
+        #region Getters/Setters
 
-        [BsonElement("name")]
         public string Name
         {
-            get { return _name; }
+            get;
             set
             {
-                if (IsValidHabitName(value))
-                    _name = value;
+                if (IsValidHabitName(value)) field = value;
             }
         }
 
-        public static bool IsValidHabitName(string newName)
-        {
-            if (string.IsNullOrWhiteSpace(newName)) throw new ArgumentException("Name cannot be null or blank.");
-            string pattern = @"^[a-zA-z0-9\s]+$";
-            if (!Regex.IsMatch(newName, pattern)) throw new ArgumentException("Name can only contain letters and numbers.");
 
-            return true;
-        }
-
-        [BsonElement("description")]
         public string Description
         {
             get;
@@ -67,7 +51,6 @@ namespace HabitTracker.Models
             }
         }
 
-        [BsonElement("frequency")]
         public int Frequency
         {
             get;
@@ -83,7 +66,6 @@ namespace HabitTracker.Models
          * If date is greater than DeactivateChekcer, set _isActive false is _progressRate is greater than ProgressChecker.
          * Sets _isActive true if either conditions are met.
          */
-        [BsonElement("isActive")]
         public bool IsActive
         {
             get;
@@ -95,7 +77,6 @@ namespace HabitTracker.Models
             }
         }
 
-        [BsonElement("progressRate")]
         public float Progress
         {
             get;
@@ -105,11 +86,31 @@ namespace HabitTracker.Models
                 field = value;
             }
         }
-        [BsonElement("creationDate")]
+
         public DateTime CreationDate { get; set; }
 
-        [BsonElement("streak")]
-        
+        public int Streak
+        {
+            get { return _streak; }
+            set
+            {
+                if (value < 0) throw new ArgumentException("Streak cannot go below 0.");
+                _streak = value;
+            }
+        }
+
+        #endregion
+
+        #region Functions
+        public static bool IsValidHabitName(string newName)
+        {
+            if (string.IsNullOrWhiteSpace(newName)) throw new ArgumentException("Name cannot be null or blank.");
+            string pattern = @"^[a-zA-z0-9\s]+$";
+            if (!Regex.IsMatch(newName, pattern)) throw new ArgumentException("Name can only contain letters and numbers.");
+
+            return true;
+        }
+
         public IReadOnlyList<DateTime> CompletionDates => _completionDates.AsReadOnly();
         
         public void RecordCompletion(DateTime? completionDate = null)
@@ -131,16 +132,6 @@ namespace HabitTracker.Models
             DateTime yesterday = DateTime.UtcNow.Date.AddDays(-1);
             return _completionDates.Contains(yesterday);
         }
-        public int Streak
-        {
-            get { return _streak; }
-            set
-            {
-                if (value < 0) throw new ArgumentException("Streak cannot go below 0.");
-                _streak = value;
-            }
-        }
-
 
         private int ActiveDaysTotal()
         {
@@ -177,9 +168,6 @@ namespace HabitTracker.Models
             return streak;
         }
 
-        public override string ToString()
-        {
-            return $"{Id}, {Name}, {Description}, {Frequency}, {IsActive}, {Progress}, {CreationDate}";
-        }
+        #endregion
     }
 }
