@@ -24,4 +24,20 @@ public partial class Login : ContentPage
     {
         await Shell.Current.GoToAsync(nameof(SignUpPage));
     }
+
+    public bool LoginValidation(User attemptedLogin)
+    {
+        //loops through created and saved logins to match user and pass to the attempted login
+        //returns true if found
+        foreach (User savedUser in)
+        {
+            if (savedUser.Username == attemptedLogin.Username &&
+                savedUser.Password == attemptedLogin.Password)
+            {
+                return true;
+            }
+        }
+        return false;
+
+    }
 }
