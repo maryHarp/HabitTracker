@@ -4,6 +4,7 @@ namespace HabitTracker;
 
 public partial class Login : ContentPage
 {
+    private UserCollection users = new UserCollection();
 	public Login()
 	{
 		InitializeComponent();
@@ -17,22 +18,25 @@ public partial class Login : ContentPage
             return;
         }
         // TODO
-
-        await Shell.Current.GoToAsync(nameof(HomePage));
+        if (LoginValidation(UserInput.Text, PasswordInput.Text)
+        {
+            await Shell.Current.GoToAsync(nameof(HomePage));
+        }
+        
     }
     private async void OnSignUpClicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(SignUpPage));
     }
 
-    public bool LoginValidation(User attemptedLogin)
+    public bool LoginValidation(string username, string password)
     {
         //loops through created and saved logins to match user and pass to the attempted login
         //returns true if found
-        foreach (User savedUser in attemptedLogin.)
+        foreach (User savedUser in users.UserList)
         {
-            if (savedUser.Username == attemptedLogin.Username &&
-                savedUser.Password == attemptedLogin.Password)
+            if (savedUser.Username == username &&
+                savedUser.Password == password)
             {
                 return true;
             }

@@ -11,7 +11,6 @@ namespace HabitTracker.Models
 
         public List<User> UserList { get; set; }
 
-
         public UserCollection()
         {
             _userList = LoadList();
