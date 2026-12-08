@@ -4,7 +4,6 @@ namespace HabitTracker;
 
 public partial class Login : ContentPage
 {
-    private UserCollection users = new UserCollection();
 	public Login()
 	{
 		InitializeComponent();
@@ -33,7 +32,7 @@ public partial class Login : ContentPage
     {
         //loops through created and saved logins to match user and pass to the attempted login
         //returns true if found
-        foreach (User savedUser in users.UserList)
+        foreach (User savedUser in UserCollection.UserList)
         {
             if (savedUser.Username == username &&
                 savedUser.Password == password)

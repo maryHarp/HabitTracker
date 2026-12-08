@@ -1,3 +1,5 @@
+using HabitTracker.Models;
+
 namespace HabitTracker;
 
 public partial class SignUpPage : ContentPage
@@ -20,6 +22,9 @@ public partial class SignUpPage : ContentPage
             await DisplayAlert("Error", "Passwords do not match.", "OK");
             return;
         }
+
+        UserCollection.UserList.Add(new User(EmailInput.Text, UserInput.Text, PasswordInput.Text, new HabitCollection()));
+
         await Shell.Current.GoToAsync(nameof(HomePage));
     }
 }

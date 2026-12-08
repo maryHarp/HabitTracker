@@ -7,9 +7,9 @@ namespace HabitTracker.Models
 {
     public class UserCollection
     {
-        private List<User> _userList = new List<User>();
+        private static List<User> _userList = new List<User>();
 
-        public List<User> UserList { get; set; }
+        public static List<User> UserList { get; set; }
 
         public UserCollection()
         {
