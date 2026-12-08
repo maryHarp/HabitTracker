@@ -14,6 +14,8 @@ namespace HabitTracker.Models
             _userList = LoadList();
         }
 
+        public List<User> UserList { get; set; }
+
         private static List<User> LoadList()
         {
             throw new NotImplementedException();
