@@ -1,7 +1,8 @@
 <ContentPage  xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
               x:Class="HabitTracker.SignUpPage"
-              Title="Make or Break it!">
+              Title="Make or Break it!"
+              BackgroundColor="#2F4858">
     <VerticalStackLayout>
 
         <Label
@@ -9,21 +10,28 @@
             Style="{StaticResource Headline}"
             SemanticProperties.HeadingLevel="Level1"
             Padding="45"
-            FontSize="50"/>
+            FontSize="50"
+            TextColor="#B5DDE0"/>
 
         <Entry 
             x:Name="EmailInput"
             Placeholder="Enter your email"
             WidthRequest="500"
             FontSize="20"
-            Margin="15"/>
+            Margin="15"
+            TextColor="#C26419"
+            PlaceholderColor="#C26419"
+            BackgroundColor="Wheat"/>
 
         <Entry 
             x:Name="UserInput"
             Placeholder="Enter a username"
             WidthRequest="500"
             FontSize="20"
-            Margin="15"/>
+            Margin="15"
+            TextColor="#C26419"
+            PlaceholderColor="#C26419"
+            BackgroundColor="Wheat"/>
 
         <Entry 
             x:Name="PasswordInput"
@@ -31,7 +39,10 @@
             WidthRequest="500"
             FontSize="20"
             IsPassword="True"
-            Margin="15"/>
+            Margin="15"
+            TextColor="#C26419"
+            PlaceholderColor="#C26419"
+            BackgroundColor="Wheat"/>
 
         <Entry 
             x:Name="ConfirmPasswordInput"
@@ -39,7 +50,10 @@
             WidthRequest="500"
             FontSize="20"
             IsPassword="True"
-            Margin="15"/>
+            Margin="15"
+            TextColor="#C26419"
+            PlaceholderColor="#C26419"
+            BackgroundColor="Wheat"/>
 
         <Button
             x:Name="SignUp"
@@ -48,7 +62,10 @@
             Clicked="OnSignUpClicked"
             HorizontalOptions="Fill" 
             MaximumWidthRequest="300"
-            Margin="15"/>
+            Margin="15"
+            TextColor="Wheat"
+            BackgroundColor="#E6AE2D"
+            FontAttributes="Bold"/>
 
     </VerticalStackLayout>
 </ContentPage>
