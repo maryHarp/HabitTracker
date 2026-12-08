@@ -132,7 +132,7 @@ public partial class HomePage : ContentPage
                         DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 6 entire months! That’s half a year!", "OK");
                         break;
                     case 210:
-                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 7 entire months! You’re past the half-way point now! ", "OK");
+                        DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 7 entire months! You’re past the half-way point now!", "OK");
                         break;
                     case 240:
                         DisplayAlertAsync($"{newHabit.Name}", "You’ve kept this streak going for 8 entire months! That’s incredibly impressive, you’re on absolute fire!", "OK");
