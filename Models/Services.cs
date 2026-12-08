@@ -7,14 +7,13 @@ namespace HabitTracker.Models
 {
     public class Services
     {
-        private const string UserFileName = "user_data.txt";
-        private const string HabitFileName = "habit_data.txt";
+        private const string FileName = "habits.txt";
         private const string FolderName = "MakeOrBreakIt";
-        private static readonly List<string> Users = new();
+        private static readonly List<string> Habits = new();
 
         public Services()
         {
-            Save(GetFilePath(), Users);
+            Save(GetFilePath(), Habits);
         }
 
         private static readonly JsonSerializerOptions Options = new()
@@ -23,14 +22,14 @@ namespace HabitTracker.Models
             PropertyNameCaseInsensitive = true
         };
 
-        public static string ConvertUserToJson(User u)
+        public static string ConvertUserToJson(Habit h)
         {
-            return JsonSerializer.Serialize(u, Options);
+            return JsonSerializer.Serialize(h, Options);
         }
 
-        public static User? ConvertJsonToUser(string json)
+        public static Habit? ConvertJsonToUser(string json)
         {
-            try { return JsonSerializer.Deserialize<User>(json, Options); }
+            try { return JsonSerializer.Deserialize<Habit>(json, Options); }
             catch (JsonException e) { return null; }
         }
 
@@ -39,7 +38,7 @@ namespace HabitTracker.Models
             string root = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
             string folder = Path.Combine(root, FolderName);
             Directory.CreateDirectory(folder);
-            return Path.Combine(folder, UserFileName);
+            return Path.Combine(folder, FileName);
         }
 
         public static void Save(string path, List<string> items)
