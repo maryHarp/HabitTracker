@@ -18,7 +18,7 @@ public partial class Login : ContentPage
             return;
         }
         // TODO
-        if (LoginValidation(UserInput.Text, PasswordInput.Text)
+        if (LoginValidation(UserInput.Text, PasswordInput.Text))
         {
             await Shell.Current.GoToAsync(nameof(HomePage));
         }
