@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -7,22 +8,18 @@ namespace HabitTracker.Models
 {
     public class User
     {
-        private static int Count = 0;
         private string _email;
         private string _username;
         private string _password;
-        private HabitCollection _habits;
 
 
-        public User(string email, string user, string password, HabitCollection habits)
+        public User(string email, string user, string password, ObservableCollection<Habit> habits)
         {
             _email = email;
             _username = user;
             _password = password;
-            _habits = new HabitCollection();
+            Habits = habits;
         }
-
-        public int Id { get; set; } = Count++;
 
         public string Email
         {
@@ -54,15 +51,10 @@ namespace HabitTracker.Models
             }
         }
 
-        public HabitCollection Habits
-        {
-            get { return _habits; }
-            set
-            {
-                _habits = value;
-            }
-        }
+        public ObservableCollection<Habit> Habits { get; set; }
 
-        
+        public void Addhabit(Habit? habit) => Habits.Add(habit);
+
+        public void DeleteHabit(Habit? habit) => Habits.Remove(habit);
     }
 }

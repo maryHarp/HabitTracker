@@ -11,7 +11,6 @@ namespace HabitTracker.Models
         private const string HabitFileName = "habit_data.txt";
         private const string FolderName = "MakeOrBreakIt";
         private static readonly List<string> Users = new();
-        private static readonly List<string> Habits = new();
 
         public Services()
         {
