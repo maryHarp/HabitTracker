@@ -1,4 +1,5 @@
 using HabitTracker.Models;
+using System.Collections.ObjectModel;
 
 namespace HabitTracker;
 
@@ -23,7 +24,7 @@ public partial class SignUpPage : ContentPage
             return;
         }
 
-        UserCollection.UserList.Add(new User(EmailInput.Text, UserInput.Text, PasswordInput.Text));
+        UserCollection.UserList.Add(new User(EmailInput.Text, UserInput.Text, PasswordInput.Text, new ObservableCollection<Habit>()));
 
         await Shell.Current.GoToAsync(nameof(HomePage));
     }
