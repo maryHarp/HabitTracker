@@ -9,6 +9,10 @@ namespace HabitTracker.Models
     {
         private const string FileName = "habits.txt";
         private const string FolderName = "MakeOrBreakIt";
+<<<<<<< Updated upstream
+=======
+        private static readonly List<string> Users = new();
+>>>>>>> Stashed changes
         private static readonly List<string> Habits = new();
 
         public Services()
@@ -51,6 +55,33 @@ namespace HabitTracker.Models
             if (File.Exists(path)) return new List<string>(File.ReadAllLines(path));
             else return new List<string>();
         }
+
+        public static List<User> LoadUsers()
+        {
+            var result = new List<User>();
+            string path = GetFilePath();
+
+            foreach (string line in Load(path))
+            {
+                if (string.IsNullOrWhiteSpace(line)) continue;
+
+                User? user = ConvertJsonToUser(line);
+                if(user != null)
+                    result.Add(user);
+            }
+
+            return result;
+        }
+        public static void SaveUser(User newUser)
+        {
+            List<User> existingUsers = LoadUsers();
+            existingUsers.Add(newUser);
+
+            List<string> lines = existingUsers.Select(ConvertUserToJson).ToList();
+            Save(GetFilePath(), lines);
+        }
+
+
 
     }
 }
