@@ -2,37 +2,41 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             x:Class="HabitTracker.HomePage">
+             x:Class="HabitTracker.HomePage"
+             BackgroundColor="Wheat">
 
-    <Grid RowDefinitions="5*, *" Margin="10">
+        <Grid RowDefinitions="5*, *" Margin="10">
         <Label x:Name="WelcomeMessage" 
                Text="Welcome, User!" 
-               FontSize="40" 
+               FontSize="30" 
+               TextColor="#2F4858"
                HorizontalTextAlignment="Center"/>
-        <Border Grid.Row="0" Margin="30, 70, 30, 20">
+        <Border Grid.Row="0" Margin="30, 70, 30, 20" BackgroundColor="#B5DDE0">
+    <ScrollView>
             <VerticalStackLayout>
 
                 <FlexLayout x:Name="MessageAndButton" Direction="Column" Wrap="Wrap">
                     <Label 
                         x:Name="EmptyMessage" 
                         Text="You don't have any habits :(&#10;Go ahead and create a new one!"
-                        TextColor="Gray"
+                        TextColor="#2F4858"
                         FontSize="30"
                         VerticalTextAlignment="Center"
-                        HorizontalTextAlignment="Center"
-                        />
-                    <Button Text="Edit" FontSize="18" Pressed="EditButton_Pressed"/>
+                        HorizontalTextAlignment="Center"/>
+                        <Button Text="Edit" FontSize="18" Pressed="EditButton_Pressed" BackgroundColor="#2F4858" TextColor="#B5DDE0"/>
                 </FlexLayout>
 
                 <FlexLayout x:Name="Habits" Direction="Row" Wrap="Wrap"/>
             </VerticalStackLayout>
+    </ScrollView>
         </Border>
 
         <FlexLayout Grid.Row="1" Direction="Row" JustifyContent="SpaceEvenly">
-            <Entry x:Name="NameEntry" Placeholder="Name" WidthRequest="350" FontSize="28" />
-            <Entry x:Name="DescriptionEntry" Placeholder="Description" WidthRequest="350" FontSize="28" />
-            <Entry x:Name="FrequencyEntry" Placeholder="# of Days per week" WidthRequest="350" FontSize="28" />
-            <Button Text="Add Habit" FontSize="28" Pressed="AddHabit_Pressed"/>
+            <Entry x:Name="NameEntry" Placeholder="Name" WidthRequest="350" FontSize="28" BackgroundColor="#E6AE2D" TextColor="#B5DDE0"/>
+            <Entry x:Name="DescriptionEntry" Placeholder="Description" WidthRequest="350" FontSize="28" BackgroundColor="#E6AE2D" TextColor="#B5DDE0"/>
+            <Entry x:Name="FrequencyEntry" Placeholder="# of Days per week" WidthRequest="350" FontSize="28" BackgroundColor="#E6AE2D" TextColor="#B5DDE0"/>
+            <Button Text="Add Habit" FontSize="28" Pressed="AddHabit_Pressed" BackgroundColor="#B5DDE0" TextColor="#2F4858"/>
+            <Button Text="Delete Habit" FontSize="28" Pressed="DeleteButton_Pressed" BackgroundColor="#C26419" TextColor="#2F4858"/>
         </FlexLayout>
 
     </Grid>

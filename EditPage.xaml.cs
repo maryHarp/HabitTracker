@@ -18,6 +18,13 @@ namespace HabitTracker
             {
                 habitToEdit = value;
                 OnPropertyChanged();
+
+                if(habitToEdit != null)
+                {
+                    NameEntry.Text = habitToEdit.Name;
+                    DescriptionEntry.Text = habitToEdit.Description;
+                    FrequencyEntry.Text = habitToEdit.Frequency.ToString();
+                }
             }
         }
         public EditPage()
@@ -36,9 +43,8 @@ namespace HabitTracker
             {
                 habitToEdit.Description = DescriptionEntry.Text;
             }
-            int Frequency;
 
-            Int32.TryParse(FrequencyEntry.Text, out Frequency);
+            Int32.TryParse(FrequencyEntry.Text, out int Frequency);
             if ( Frequency <= 7 && Frequency >= 1)
             {
                 habitToEdit.Frequency = Frequency;
@@ -46,6 +52,8 @@ namespace HabitTracker
 
             await Shell.Current.GoToAsync("..");
         }
+
+        
         
     }
 }
