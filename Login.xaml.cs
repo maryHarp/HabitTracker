@@ -29,7 +29,7 @@ public partial class Login : ContentPage
     {
         //loops through created and saved logins to match user and pass to the attempted login
         //returns true if found
-        foreach (User savedUser in)
+        foreach (User savedUser in attemptedLogin.)
         {
             if (savedUser.Username == attemptedLogin.Username &&
                 savedUser.Password == attemptedLogin.Password)

@@ -9,12 +9,13 @@ namespace HabitTracker.Models
     {
         private List<User> _userList = new List<User>();
 
+        public List<User> UserList { get; set; }
+
+
         public UserCollection()
         {
             _userList = LoadList();
         }
-
-        public List<User> UserList { get; set; }
 
         private static List<User> LoadList()
         {
@@ -40,21 +41,7 @@ namespace HabitTracker.Models
             //          save to database entirely. 
         }
 
-        public bool LoginValidation(User attemptedLogin)
-        {
-            //loops through created and saved logins to match user and pass to the attempted login
-            //returns true if found
-            foreach(User savedUser in _userList)
-            {
-                if(savedUser.Username == attemptedLogin.Username &&
-                    savedUser.Password == attemptedLogin.Password)
-                {
-                    return true;
-                }
-            }
-            return false;
-
-        }
+        
 
 
         
