@@ -13,6 +13,22 @@ public partial class HomePage : ContentPage
     String setDescription = "";
     List<Habit> allHabits = new();
     List<String> quotes = new();
+    bool milestone1 = true;
+    bool milestone2 = true;
+    bool milestone3 = true;
+    bool milestone4 = true;
+    bool milestone5 = true;
+    bool milestone6 = true;
+    bool milestone7 = true;
+    bool milestone8 = true;
+    bool milestone9 = true;
+    bool milestone10 = true;
+    bool milestone11 = true;
+    bool milestone12 = true;
+    bool milestone13 = true;
+    bool milestone14 = true;
+    bool milestone15 = true;
+    bool milestone16 = true;
     public HomePage()
 	{
 		InitializeComponent();
@@ -267,55 +283,56 @@ public partial class HomePage : ContentPage
 
     private void CheckForStreaks(Habit habit)
     {
+
         switch (habit.Streak)
         {
             case 1:
-                DisplayAlertAsync($"{habit.Name}", "You’ve completed your first habit!", "OK");
+                if (milestone1) { DisplayAlertAsync($"{habit.Name}", "You’ve completed your first habit!", "OK"); milestone1 = false; }
                 break;
             case 7:
-                DisplayAlertAsync($"{habit.Name}", "You’ve kept your streak up for an entire week, keep it up!", "OK");
+                if (milestone2) { DisplayAlertAsync($"{habit.Name}", "You’ve kept your streak up for an entire week, keep it up!", "OK"); milestone2 = false; }
                 break;
             case 14:
-                DisplayAlertAsync($"{habit.Name}", "You’ve achieved a 2 week streak! That is incredibly impressive!", "OK");
+                if (milestone3) { DisplayAlertAsync($"{habit.Name}", "You’ve achieved a 2 week streak! That is incredibly impressive!", "OK"); milestone3 = false; }
                 break;
             case 30:
-                DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for an entire month! You’re on fire!", "OK");
+                if (milestone4) { DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for an entire month! You’re on fire!", "OK"); milestone4 = false; }
                 break;
             case 60:
-                DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 2 entire months! You’re doing a great job!", "OK");
+                if (milestone5) { DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 2 entire months! You’re doing a great job!", "OK"); milestone5 = false; }
                 break;
             case 90:
-                DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 3 entire months! You’re doing an incredible job!", "OK");
+                if (milestone6) { DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 3 entire months! You’re doing an incredible job!", "OK"); milestone6 = false; }
                 break;
             case 120:
-                DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 4 entire months! You’re doing an amazing job!", "OK");
+                if (milestone7) { DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 4 entire months! You’re doing an amazing job!", "OK"); milestone7 = false; }
                 break;
             case 150:
-                DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 5 entire months! You’re doing a stupendous job!", "OK");
+                if (milestone8) { DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 5 entire months! You’re doing a stupendous job!", "OK"); milestone8 = false; }
                 break;
             case 180:
-                DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 6 entire months! That’s half a year!", "OK");
+                if (milestone9) { DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 6 entire months! That’s half a year!", "OK"); milestone9 = false; }
                 break;
             case 210:
-                DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 7 entire months! You’re past the half-way point now! ", "OK");
+                if (milestone10) { DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 7 entire months! You’re past the half-way point now! ", "OK"); milestone10 = false; } 
                 break;
             case 240:
-                DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 8 entire months! That’s incredibly impressive, you’re on absolute fire!", "OK");
+                if (milestone11) { DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 8 entire months! That’s incredibly impressive, you’re on absolute fire!", "OK"); milestone11 = false; }
                 break;
             case 270:
-                DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 9 entire months! That’s incredibly impressive, you’re doing an absolutely incredible job!", "OK");
+                if (milestone12) { DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 9 entire months! That’s incredibly impressive, you’re doing an absolutely incredible job!", "OK"); milestone12 = false; } 
                 break;
             case 300:
-                DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 10 entire months! That’s incredibly impressive, you’re doing an absolutely amazing job!", "OK");
+                if (milestone13) { DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 10 entire months! That’s incredibly impressive, you’re doing an absolutely amazing job!", "OK"); milestone13 = false; }
                 break;
             case 330:
-                DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 11 entire months! That’s incredibly impressive, you’re doing an absolutely stupendous job!", "OK");
+                if (milestone14) { DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 11 entire months! That’s incredibly impressive, you’re doing an absolutely stupendous job!", "OK"); milestone14 = false; }
                 break;
             case 365:
-                DisplayAlertAsync($"{habit.Name}", "The year long streak has been achieved! You’re unstoppable at this point! Keep up the amazing work!", "OK");
+                if (milestone15) { DisplayAlertAsync($"{habit.Name}", "The year long streak has been achieved! You’re unstoppable at this point! Keep up the amazing work!", "OK"); milestone15 = false; }
                 break;
             case 730:
-                DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 2 entire years! You're a habit master!", "OK");
+                if (milestone16) { DisplayAlertAsync($"{habit.Name}", "You’ve kept this streak going for 2 entire years! You're a habit master!", "OK"); milestone16 = false; }
                 break;
         }
     }
