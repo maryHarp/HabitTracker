@@ -100,8 +100,11 @@ namespace HabitTracker.Models
             {
                 if (value < 0) throw new ArgumentException("Streak cannot go below 0.");
                 _streak = value;
+                LastChangedDate = DateTime.Today;
             }
         }
+
+        public DateTime LastChangedDate { get; set; }
 
         #endregion
 
@@ -126,6 +129,12 @@ namespace HabitTracker.Models
             {
                 _completionDates.Add(targetDate);
             }
+        }
+
+        public bool MissedADay()
+        {
+            if (LastChangedDate != DateTime.Today.AddDays(-1) && LastChangedDate != DateTime.Today) return true;
+            else return false;
         }
         
         public bool IsCompletedToday()

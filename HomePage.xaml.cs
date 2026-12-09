@@ -141,6 +141,11 @@ public partial class HomePage : ContentPage
         Habits.Children.Clear();
         foreach (Habit habit in allHabits)
         {
+            if(habit.MissedADay())
+            {
+                habit.Streak = 0;
+            }
+
             FormattedString formattedString = new FormattedString();
 
             formattedString.Spans.Add(new Span { Text = habit.Name + "\n", FontSize = 28, FontAttributes = FontAttributes.Bold });
