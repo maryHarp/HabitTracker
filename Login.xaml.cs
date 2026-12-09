@@ -29,12 +29,19 @@ public partial class Login : ContentPage
             await DisplayAlert("Error", "Please enter both username and password.", "OK");
             return;
         }
-        await Shell.Current.GoToAsync(nameof(HomePage));
-        // TODO
-        //if (LoginValidation(UserInput.Text, PasswordInput.Text))
-        //{
-        //    await Shell.Current.GoToAsync(nameof(HomePage));
-        //}
+
+        User? matchedUser = GetValidatedUser(UserInput.Text, PasswordInput.Text);
+
+        if (matchedUser != null)
+        {
+            Services.CurrentUser = matchedUser.Username;
+            string route = $"{nameof(HomePage)}?username={Uri.EscapeDataString(matchedUser.Username)}";
+            await Shell.Current.GoToAsync(nameof(HomePage));
+        } else
+        {
+            await DisplayAlert("Login Failed", "Invalid user or password.", "OK");
+
+        }
         
     }
     private async void OnSignUpClicked(object? sender, EventArgs e)
@@ -42,24 +49,12 @@ public partial class Login : ContentPage
         await Shell.Current.GoToAsync(nameof(SignUpPage));
     }
 
-<<<<<<< HEAD
-    //public bool LoginValidation(string username, string password)
-    //{
-    //    //loops through created and saved logins to match user and pass to the attempted login
-    //    //returns true if found
-    //    foreach (User savedUser in UserCollection.UserList)
-    //    {
-    //        if (savedUser.Username == username &&
-    //            savedUser.Password == password)
-    //        {
-    //            return true;
-    //        }
-    //    }
-    //    return false;
-
-    //}
-=======
     public bool LoginValidation(string username, string password)
+    {
+        return GetValidatedUser(username, password) != null;
+    }
+
+    public User? GetValidatedUser(String username, String password)
     {
         string inputUsername = username.Trim();
 
@@ -70,15 +65,11 @@ public partial class Login : ContentPage
 
             if (usernameMatches && passwordMatches)
             {
-                return true;
+                return user;
             }
         }
 
-        return false;
+        return null;
     }
 
-<<<<<<< Updated upstream
-=======
->>>>>>> 89db0b5c65b842566761cba7b46a7b6adb5f5d0f
->>>>>>> Stashed changes
 }

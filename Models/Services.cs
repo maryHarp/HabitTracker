@@ -8,14 +8,14 @@ namespace HabitTracker.Models
     public static class Services
     {
         public static string? CurrentUser { get; set; }
-        public static List<Habit> Habits { get; private set; } = new();
+        public static List<Habit> Habits { get; set; } = new();
         private static readonly JsonSerializerOptions Options = new()
         {
             WriteIndented = true,
             PropertyNameCaseInsensitive = true
         };
 
-        public static void Loadhabits()
+        public static void Loadhabits(string? username = null)
         {
             var jsonLines = Load(GetFilePath(CurrentUser)) ?? new List<string>();
             Habits = ConvertJsonToHabit(string.Join(Environment.NewLine, jsonLines)) ?? new List<Habit>();
@@ -53,8 +53,11 @@ namespace HabitTracker.Models
 
         public static List<string> Load(string path)
         {
-            if (File.Exists(path)) return new List<string>(File.ReadAllLines(path));
-            else return new List<string>();
+            return File.Exists(path)
+                ? new List<string>(File.ReadAllLines(path)) 
+                : new List<string>();
+            //if (File.Exists(path)) return new List<string>(File.ReadAllLines(path));
+            //else return new List<string>();
         }
 
     }
