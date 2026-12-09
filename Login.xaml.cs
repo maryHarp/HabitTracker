@@ -29,11 +29,12 @@ public partial class Login : ContentPage
             await DisplayAlert("Error", "Please enter both username and password.", "OK");
             return;
         }
+        await Shell.Current.GoToAsync(nameof(HomePage));
         // TODO
-        if (LoginValidation(UserInput.Text, PasswordInput.Text))
-        {
-            await Shell.Current.GoToAsync(nameof(HomePage));
-        }
+        //if (LoginValidation(UserInput.Text, PasswordInput.Text))
+        //{
+        //    await Shell.Current.GoToAsync(nameof(HomePage));
+        //}
         
     }
     private async void OnSignUpClicked(object? sender, EventArgs e)
@@ -41,6 +42,23 @@ public partial class Login : ContentPage
         await Shell.Current.GoToAsync(nameof(SignUpPage));
     }
 
+<<<<<<< HEAD
+    //public bool LoginValidation(string username, string password)
+    //{
+    //    //loops through created and saved logins to match user and pass to the attempted login
+    //    //returns true if found
+    //    foreach (User savedUser in UserCollection.UserList)
+    //    {
+    //        if (savedUser.Username == username &&
+    //            savedUser.Password == password)
+    //        {
+    //            return true;
+    //        }
+    //    }
+    //    return false;
+
+    //}
+=======
     public bool LoginValidation(string username, string password)
     {
         string inputUsername = username.Trim();
@@ -59,4 +77,8 @@ public partial class Login : ContentPage
         return false;
     }
 
+<<<<<<< Updated upstream
+=======
+>>>>>>> 89db0b5c65b842566761cba7b46a7b6adb5f5d0f
+>>>>>>> Stashed changes
 }

@@ -7,33 +7,43 @@ namespace HabitTracker.Models
 {
     public static class Services
     {
-        private const string FileName = "habits.txt";
-        private const string FolderName = "MakeOrBreakIt";
-        private static readonly List<string> Habits = new();
-
+        public static string? CurrentUser { get; set; }
+        public static List<Habit> Habits { get; private set; } = new();
         private static readonly JsonSerializerOptions Options = new()
         {
             WriteIndented = true,
             PropertyNameCaseInsensitive = true
         };
 
-        public static string ConvertHabitToJson(HabitCollection h)
+        public static void Loadhabits()
+        {
+            var jsonLines = Load(GetFilePath(CurrentUser)) ?? new List<string>();
+            Habits = ConvertJsonToHabit(string.Join(Environment.NewLine, jsonLines)) ?? new List<Habit>();
+        }
+
+        public static void Savehabits()
+        {
+            if (CurrentUser == null) return;
+            Save(GetFilePath(CurrentUser), new List<string> { ConvertHabitToJson(Habits)});
+        }
+
+        public static string ConvertHabitToJson(List<Habit> h)
         {
             return JsonSerializer.Serialize(h, Options);
         }
 
-        public static HabitCollection? ConvertJsonToHabit(string json)
+        public static List<Habit>? ConvertJsonToHabit(string json)
         {
-            try { return JsonSerializer.Deserialize<HabitCollection>(json, Options); }
+            try { return JsonSerializer.Deserialize<List<Habit>>(json, Options); }
             catch (JsonException e) { return null; }
         }
 
-        public static string GetFilePath()
+        public static string GetFilePath(string currentUser)
         {
             string root = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            string folder = Path.Combine(root, FolderName);
+            string folder = Path.Combine(root, "MakeOrBreakIt");
             Directory.CreateDirectory(folder);
-            return Path.Combine(folder, FileName);
+            return Path.Combine(folder, $"habits_{currentUser}.txt");
         }
 
         public static void Save(string path, List<string> items)

@@ -1,4 +1,5 @@
 using HabitTracker.Models;
+using System.ComponentModel;
 using Windows.ApplicationModel.VoiceCommands;
 using Windows.Graphics.Display;
 
@@ -16,9 +17,17 @@ public partial class HomePage : ContentPage
     public HomePage()
 	{
 		InitializeComponent();
+        // TODO: How to get username from login after validation is done?
+        // LoadHabits(  );
         CheckforemptyHabits();
 	}
 
+    private async void LoadHabits(string username)
+    {
+        allHabits.Clear();
+        Services.CurrentUser = username;
+        allHabits = Services.Habits;
+    }
     private async void AddHabit_Pressed(object sender, EventArgs e)
     {
         // Make sure datatypes aren't null or whitespace
