@@ -122,65 +122,7 @@ public partial class HomePage : ContentPage
         CheckforemptyHabits();
 
 
-    }
-        
-
-        //FormattedString formattedString = new FormattedString();
-
-
-        //// Makes the habits look nice
-        //formattedString.Spans.Add(new Span { Text = newHabit.Name + "\n", FontSize = 28, FontAttributes = FontAttributes.Bold });
-        //formattedString.Spans.Add(new Span { Text = newHabit.Description, FontSize = 16 });
-        //formattedString.Spans.Add(new Span { Text = "\nHow many days a week: " + newHabit.Frequency, FontSize = 11 });
-        //formattedString.Spans.Add(new Span { Text = $"\nStreak: {newHabit.Streak} Days", FontSize = 11 });
-
-        //// Adds a new Label with the Habit's text
-        //Label habit = new Label();
-        //habit.Margin = new Thickness(10);
-        //habit.WidthRequest = 1000;
-        //habit.HeightRequest = 100;
-        //habit.BackgroundColor = Color.FromArgb("#2F4858");
-        //habit.FormattedText = formattedString;
-        //habit.HorizontalTextAlignment = TextAlignment.Center;
-        //habit.LineBreakMode = LineBreakMode.WordWrap;
-        //habit.BindingContext = newHabit;
-
-        //var tapGesture = new TapGestureRecognizer();
-        //tapGesture.Tapped += Selecter_Tapped;
-        //habit.GestureRecognizers.Add(tapGesture);
-
-        // Adds a checkbox to the left of the habit (doesn't do anything yet)
-        //CheckBox completed = new CheckBox();
-        //completed.IsChecked = false;
-        //completed.Color = Color.FromArgb("#2F4858");
-        //completed.HorizontalOptions = LayoutOptions.End;
-        //completed.VerticalOptions = LayoutOptions.Start;
-        //completed.CheckedChanged += (s, e) =>
-        //{
-        //    bool isChecked = e.Value;
-
-        //    if (isChecked)
-        //    {
-        //        newHabit.Streak = newHabit.Streak + 1;
-        //        habit.BackgroundColor = Colors.Green;
-        //        formattedString.Spans.RemoveAt(formattedString.Spans.Count - 1);
-        //        formattedString.Spans.Add(new Span { Text = $"\nStreak: {newHabit.Streak} Days", FontSize = 11 });
-        //        CheckForStreaks(newHabit);
-        //    }
-        //    else
-        //    {
-        //        newHabit.Streak = newHabit.Streak - 1;
-        //        habit.BackgroundColor = Color.FromArgb("#2F4858");
-        //        formattedString.Spans.RemoveAt(formattedString.Spans.Count - 1);
-        //        formattedString.Spans.Add(new Span { Text = $"\nStreak: {newHabit.Streak} Days", FontSize = 11 });
-        //    }
-        //};
-
-        //Habits.Children.Add(habit);
-        //Habits.Children.Add(completed);
-
-        // Clears all the entry fields so you don't have to manually delete the text to add a new habit
-       
+    }      
 
     private void CheckforemptyHabits()
     {

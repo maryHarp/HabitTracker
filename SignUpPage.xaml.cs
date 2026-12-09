@@ -24,6 +24,8 @@ public partial class SignUpPage : ContentPage
             return;
         }
 
+        //Login._users.Add(new User(EmailInput.Text, UserInput.Text, PasswordInput.Text));
+
         await Shell.Current.GoToAsync(nameof(HomePage));
     }
 }
