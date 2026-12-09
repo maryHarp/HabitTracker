@@ -109,7 +109,7 @@ public partial class HomePage : ContentPage
             return;
         }
 
-        Habit newHabit = new Habit(setName, setDescription, setFrequency);
+        Habit newHabit = new Habit(setName, setDescription, setFrequency, false);
         allHabits.Add(newHabit);
         PersistHabits();
 
@@ -167,9 +167,9 @@ public partial class HomePage : ContentPage
             tapGesture.Tapped += Selecter_Tapped;
             habitLabel.GestureRecognizers.Add(tapGesture);
 
-            // Adds a checkbox to the left of the habit (doesn't do anything yet)
+            // Adds a checkbox to the left of the habit
             CheckBox completed = new CheckBox();
-            completed.IsChecked = false;
+            completed.IsChecked = habit.CompletedToday;
             completed.Color = Color.FromArgb("#2F4858");
             completed.HorizontalOptions = LayoutOptions.End;
             completed.VerticalOptions = LayoutOptions.Start;
@@ -177,24 +177,23 @@ public partial class HomePage : ContentPage
             {
                 bool isChecked = e.Value;
 
-                if (isChecked)
+                if (isChecked && !habit.CompletedToday)
                 {
-                    habit.Streak = habit.Streak + 1;
+                        habit.Streak = habit.Streak + 1;
+                        habitLabel.BackgroundColor = Colors.Green;
+                        formattedString.Spans.RemoveAt(formattedString.Spans.Count - 1);
+                        formattedString.Spans.Add(new Span { Text = $"\nStreak: {habit.Streak} Days", FontSize = 11 });
+                        habit.CompletedToday = true;
+                        CheckForStreaks(habit);
+                }
+            };
+
+                if(habit.CompletedToday)
+                {
                     habitLabel.BackgroundColor = Colors.Green;
                     formattedString.Spans.RemoveAt(formattedString.Spans.Count - 1);
                     formattedString.Spans.Add(new Span { Text = $"\nStreak: {habit.Streak} Days", FontSize = 11 });
-                    CheckForStreaks(habit);
                 }
-                else
-                {
-                    habit.Streak = habit.Streak - 1;
-                    habitLabel.BackgroundColor = Color.FromArgb("#2F4858");
-                    formattedString.Spans.RemoveAt(formattedString.Spans.Count - 1);
-                    formattedString.Spans.Add(new Span { Text = $"\nStreak: {habit.Streak} Days", FontSize = 11 });
-                }
-
-
-            };
 
             Habits.Children.Add(habitLabel);
             Habits.Children.Add(completed);

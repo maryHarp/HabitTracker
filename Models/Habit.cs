@@ -15,9 +15,11 @@ namespace HabitTracker.Models
         private const int DeactivateChecker = 7;
         private const float ProgressChecker = 80.0f;
         private readonly List<DateTime> _completionDates;
+
+        private bool _completedToday;
         private int _streak;
 
-        public Habit(string name, string description, int frequency)
+        public Habit(string name, string description, int frequency, bool completedToday)
         {
             Name = name;
             Description = description;
@@ -26,6 +28,7 @@ namespace HabitTracker.Models
             CreationDate = DateTime.UtcNow;
             Streak = 0;
             _completionDates = new List<DateTime>();
+            CompletedToday = completedToday;
         }
 
         #region Getters/Setters
@@ -37,6 +40,13 @@ namespace HabitTracker.Models
             {
                 if (IsValidHabitName(value)) field = value;
             }
+        }
+
+        [JsonPropertyName("CompletedToday")]
+        public bool CompletedToday
+        {
+            get { return _completedToday; }
+            set { _completedToday = value; }
         }
 
         [JsonPropertyName("Description")]
