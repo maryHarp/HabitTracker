@@ -24,8 +24,6 @@ public partial class SignUpPage : ContentPage
             return;
         }
 
-        UserCollection.UserList.Add(new User(EmailInput.Text, UserInput.Text, PasswordInput.Text, new ObservableCollection<Habit>()));
-
         await Shell.Current.GoToAsync(nameof(HomePage));
     }
 }

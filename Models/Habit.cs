@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
 namespace HabitTracker.Models
@@ -28,7 +29,7 @@ namespace HabitTracker.Models
         }
 
         #region Getters/Setters
-
+        [JsonPropertyName("Name")]
         public string Name
         {
             get;
@@ -38,7 +39,7 @@ namespace HabitTracker.Models
             }
         }
 
-
+        [JsonPropertyName("Description")]
         public string Description
         {
             get;
@@ -49,6 +50,7 @@ namespace HabitTracker.Models
             }
         }
 
+        [JsonPropertyName("Frequency")]
         public int Frequency
         {
             get;
@@ -64,6 +66,7 @@ namespace HabitTracker.Models
          * If date is greater than DeactivateChekcer, set _isActive false is _progressRate is greater than ProgressChecker.
          * Sets _isActive true if either conditions are met.
          */
+        [JsonPropertyName("IsActive")]
         public bool IsActive
         {
             get;
@@ -75,6 +78,7 @@ namespace HabitTracker.Models
             }
         }
 
+        [JsonPropertyName("Progress")]
         public float Progress
         {
             get;
@@ -85,8 +89,10 @@ namespace HabitTracker.Models
             }
         }
 
+        [JsonPropertyName("CreationDate")]
         public DateTime CreationDate { get; set; }
 
+        [JsonPropertyName("Streak")]
         public int Streak
         {
             get { return _streak; }
@@ -109,6 +115,7 @@ namespace HabitTracker.Models
             return true;
         }
 
+        [JsonIgnore]
         public IReadOnlyList<DateTime> CompletionDates => _completionDates.AsReadOnly();
         
         public void RecordCompletion(DateTime? completionDate = null)

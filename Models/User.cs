@@ -8,23 +8,27 @@ namespace HabitTracker.Models
 {
     public class User
     {
+        private static int Count = 0;
         private string _email;
         private string _username;
         private string _password;
 
 
-        public User(string email, string user, string password, ObservableCollection<Habit> habits)
+
+        public User(string email, string user, string password, ObservableCollection<Habit>? habits = null)
         {
             _email = email;
             _username = user;
             _password = password;
-            Habits = habits;
+            Habits = habits ?? new ObservableCollection<Habit>();
         }
+
+        public int Id { get; set; } = Count++;
 
         public string Email
         {
             get { return _email; }
-            private set
+            set
             {
                 if (string.IsNullOrWhiteSpace(value)) throw new ArgumentException("Email cannot be null or blank.");
                 _email = value;
@@ -56,5 +60,6 @@ namespace HabitTracker.Models
         public void Addhabit(Habit? habit) => Habits.Add(habit);
 
         public void DeleteHabit(Habit? habit) => Habits.Remove(habit);
+
     }
 }
