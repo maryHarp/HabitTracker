@@ -1,4 +1,5 @@
 using HabitTracker.Models;
+using System.Collections.ObjectModel;
 
 namespace HabitTracker;
 
@@ -8,6 +9,18 @@ public partial class Login : ContentPage
 	{
 		InitializeComponent();
 	}
+
+    private readonly List<User> _users = new()
+    {
+        new User("ImSoCoolNTuff@gmail.com", "JohnHabit", "SecurePassword123"),
+        new User("newUser123@example", "AlexTracker", "HabitMaster")
+    };
+
+
+    //admin user
+
+
+    //new user
 
     private async void OnLoginClicked(object? sender, EventArgs e)
     {
@@ -30,17 +43,20 @@ public partial class Login : ContentPage
 
     public bool LoginValidation(string username, string password)
     {
-        //loops through created and saved logins to match user and pass to the attempted login
-        //returns true if found
-        foreach (User savedUser in UserCollection.UserList)
+        string inputUsername = username.Trim();
+
+        foreach (User user in _users)
         {
-            if (savedUser.Username == username &&
-                savedUser.Password == password)
+            bool usernameMatches = string.Equals(user.Username, inputUsername, StringComparison.OrdinalIgnoreCase);
+            bool passwordMatches = user.Password == password;
+
+            if (usernameMatches && passwordMatches)
             {
                 return true;
             }
         }
-        return false;
 
+        return false;
     }
+
 }

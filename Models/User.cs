@@ -15,12 +15,12 @@ namespace HabitTracker.Models
 
 
 
-        public User(string email, string user, string password, ObservableCollection<Habit> habits)
+        public User(string email, string user, string password, ObservableCollection<Habit>? habits = null)
         {
             _email = email;
             _username = user;
             _password = password;
-            Habits = habits;
+            Habits = habits ?? new ObservableCollection<Habit>();
         }
 
         public int Id { get; set; } = Count++;
