@@ -5,20 +5,11 @@ using System.Text.Json;
 
 namespace HabitTracker.Models
 {
-    public class Services
+    public static class Services
     {
         private const string FileName = "habits.txt";
         private const string FolderName = "MakeOrBreakIt";
-<<<<<<< Updated upstream
-=======
-        private static readonly List<string> Users = new();
->>>>>>> Stashed changes
         private static readonly List<string> Habits = new();
-
-        public Services()
-        {
-            Save(GetFilePath(), Habits);
-        }
 
         private static readonly JsonSerializerOptions Options = new()
         {
@@ -26,14 +17,14 @@ namespace HabitTracker.Models
             PropertyNameCaseInsensitive = true
         };
 
-        public static string ConvertUserToJson(Habit h)
+        public static string ConvertHabitToJson(HabitCollection h)
         {
             return JsonSerializer.Serialize(h, Options);
         }
 
-        public static Habit? ConvertJsonToUser(string json)
+        public static HabitCollection? ConvertJsonToHabit(string json)
         {
-            try { return JsonSerializer.Deserialize<Habit>(json, Options); }
+            try { return JsonSerializer.Deserialize<HabitCollection>(json, Options); }
             catch (JsonException e) { return null; }
         }
 
@@ -55,33 +46,6 @@ namespace HabitTracker.Models
             if (File.Exists(path)) return new List<string>(File.ReadAllLines(path));
             else return new List<string>();
         }
-
-        public static List<User> LoadUsers()
-        {
-            var result = new List<User>();
-            string path = GetFilePath();
-
-            foreach (string line in Load(path))
-            {
-                if (string.IsNullOrWhiteSpace(line)) continue;
-
-                User? user = ConvertJsonToUser(line);
-                if(user != null)
-                    result.Add(user);
-            }
-
-            return result;
-        }
-        public static void SaveUser(User newUser)
-        {
-            List<User> existingUsers = LoadUsers();
-            existingUsers.Add(newUser);
-
-            List<string> lines = existingUsers.Select(ConvertUserToJson).ToList();
-            Save(GetFilePath(), lines);
-        }
-
-
 
     }
 }
