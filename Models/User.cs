@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Text.Json.Serialization;
 
 namespace HabitTracker.Models
 {
@@ -13,8 +14,6 @@ namespace HabitTracker.Models
         private string _username;
         private string _password;
 
-
-
         public User(string email, string user, string password, ObservableCollection<Habit>? habits = null)
         {
             _email = email;
@@ -23,8 +22,10 @@ namespace HabitTracker.Models
             Habits = habits ?? new ObservableCollection<Habit>();
         }
 
+        [JsonPropertyName("Id")]
         public int Id { get; set; } = Count++;
 
+        [JsonPropertyName("Email")]
         public string Email
         {
             get { return _email; }
@@ -35,6 +36,7 @@ namespace HabitTracker.Models
             }
         }
 
+        [JsonPropertyName("Username")]
         public string Username
         {
             get { return _username; }
@@ -45,6 +47,7 @@ namespace HabitTracker.Models
             }
         }
 
+        [JsonPropertyName("Password")]
         public string Password
         {
             get { return _password; }
@@ -55,6 +58,7 @@ namespace HabitTracker.Models
             }
         }
 
+        [JsonIgnore]
         public ObservableCollection<Habit> Habits { get; set; }
 
         public void Addhabit(Habit? habit) => Habits.Add(habit);
